@@ -33,6 +33,15 @@ const getRecords = async () => {
     }
 }
 
+const storeRecords = async (value) => {
+    try {
+        const jsonValue = JSON.stringify(value)
+        await AsyncStorage.setItem('@refueling', jsonValue)
+    } catch (e) {
+        Alert.alert(e)
+    }
+}
+
 const calculateCost = (records) => {
     const lastMonthDate = deductMSDays(Date.now(), 30);
     return records.reduce((accumulator, {cost, date}) => {
@@ -41,4 +50,4 @@ const calculateCost = (records) => {
     }, 0);
 }
 
-export { getRecords, calculateCost }
+export { getRecords, calculateCost, storeRecords }

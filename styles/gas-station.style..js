@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
         fontSize: SIZES.medium,
         backgroundColor: COLORS.white,
         borderRadius: SIZES.medium,
-        paddingLeft: SIZES.medium,
+        // paddingLeft: SIZES.medium,
         marginBottom: SIZES.large,
         height: 50,
         paddingHorizontal: SIZES.medium,
@@ -41,35 +41,32 @@ const styles = StyleSheet.create({
     },
     
     modalView: {
-        margin: 20,
-        backgroundColor: "#f7f7f7",
-        borderRadius: 20,
-        padding: 35,
+        marginHorizontal: '15%',
+        marginVertical: '50%',
+        height: '50%',
+        backgroundColor: COLORS.lightWhite,
+        borderRadius: SIZES.small,
+        padding: SIZES.xLarge,
         alignItems: "center",
-        shadowColor: "#000",
-        shadowOffset: {
-            width: 0,
-            height: 2
-        },
-        shadowOpacity: 0.25,
-        shadowRadius: 4,
-        elevation: 5
+        justifyContent: 'space-between',
+        paddingVertical: 70,
+        elevation: 20
     },
     modalTitleText: {
-        marginBottom: 15,
-        textAlign: "center",
-        fontSize: 20
+        fontFamily: FONT.bold,
+        fontSize: SIZES.large,
+        color: COLORS.secondary,
+        marginBottom: SIZES.xSmall,
     },
     modalTextConsumption: {
-        textAlign: "center",
-        fontSize: 30.0
+        fontFamily: FONT.bold,
+        fontSize: SIZES.xxxLarge,
+        color: COLORS.primary,
     },
     modalText: {
-        marginBottom: 15,
-        textAlign: "center",
-        fontSize: 10,
-        fontWeight: 'bold',
-        fontStyle: 'italic'
+        fontFamily: FONT.regular,
+        fontSize: SIZES.small,
+        color: COLORS.secondary,
     }
 });
 
