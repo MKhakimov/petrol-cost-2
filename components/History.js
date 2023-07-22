@@ -5,6 +5,7 @@ import {
   TouchableOpacity,
   Image 
 } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import backupData from '../backupData';
 import HistoryCard from './HistoryCard';
@@ -13,6 +14,7 @@ import { getRecords, calculateCost } from '../utils';
 
 
 const History = () => {
+    const router = useRouter();
     const [monthCost, setMonthCost] = useState(0)
     const [records, setRecords] = useState([])
     useEffect(() => {
@@ -36,14 +38,13 @@ const History = () => {
                         Last month spent {monthCost} sum
                     </Text>
                 </View>
-                <TouchableOpacity style={styles.headerBtnContainer} >
+                <TouchableOpacity style={styles.headerBtnContainer} onPress={() => router.push(`/gas-station`)}>
                     <Image 
                         source={{ uri: 'https://cdn-icons-png.flaticon.com/512/10872/10872219.png' }}
                         resizeMode="contain"
-                        style={styles.headerBtn} 
+                        style={styles.headerBtn}
                     />
                 </TouchableOpacity>
-
             </View>
             <View style={styles.cardsContainer}>
                 {(
