@@ -7,7 +7,6 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-// import backupData from '../backupData';
 import HistoryCard from './HistoryCard';
 import styles from '../styles/history.style';
 import { getRecords, calculateCost } from '../utils';
@@ -16,11 +15,11 @@ import { getRecords, calculateCost } from '../utils';
 const History = () => {
     const router = useRouter();
     const [monthCost, setMonthCost] = useState(0)
-    const [records, setRecords] = useState([])
+    const [records, setRecords] = useState(null)
     useEffect(() => {
         (async function () {
             const recordsData = await getRecords();
-            setRecords(recordsData); //TEMP: deprecate backupData
+            setRecords(recordsData);
         })();
     }, [])
 
