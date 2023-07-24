@@ -5,6 +5,14 @@
       "bundler": "metro"
     },
     "name": "PetrolCost2",
-    "slug": "PetrolCost2"
+    "slug": "PetrolCost2",
+    "extra": {
+      "eas": {
+        "projectId": "37552f85-67f8-4b59-ad94-93be54fb54d8"
+      }
+    },
+    "android": {
+      "package": "com.max_nickzanyat.PetrolCost2"
+    }
   }
 }
