@@ -1,13 +1,13 @@
 import { useState } from 'react';
 import { View, ScrollView, SafeAreaView } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
+import { Stack } from 'expo-router';
 
 import { COLORS, icons, images, SIZES } from '../constants';
-import { ScreenHeaderBtn, History } from '../components';
+import { ScreenHeaderBtn, History, DrawerMenu } from '../components';
 
 const Home = () => {
-    // const router = useRouter();
-    
+    const [modalVisible, setModalVisible] = useState(true);
+
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
             <Stack.Screen
@@ -15,18 +15,18 @@ const Home = () => {
                     headerStyle: { backgroundColor: COLORS.lightWhite },
                     headerShadowVisible: false,
                     headerLeft: () => (
-                        <ScreenHeaderBtn iconUrl={icons.menu} dimension="60%"/>
+                        <ScreenHeaderBtn handlePress={() => {setModalVisible(true)}} iconUrl={icons.menu} dimension="60%"/>
                     ),
                     headerRight: () => (
                         <ScreenHeaderBtn iconUrl={images.profile} dimension="100%"/>
                     ),
-                    headerTitle: ""
+                    headerTitle: "PetrolCost 2",
+                    headerTitleAlign: "center"
                 }}
             />
+            <DrawerMenu visiabele={modalVisible} onClose={() => setModalVisible(false)}/>
             <ScrollView showsVerticalScrollIndicator={false}>
-                <View
-                    style={{ flex: 1, padding: SIZES.medium }}
-                >
+                <View style={{ flex: 1, padding: SIZES.medium }}>
                     <History/>
                 </View>
             </ScrollView>
