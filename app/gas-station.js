@@ -3,7 +3,6 @@ import {
     Text,
     View,
     Modal,
-    Button,
     TextInput,
     TouchableOpacity
 } from 'react-native';
@@ -67,18 +66,16 @@ const Home = () => {
                     setModalVisible(!modalVisible);
                 }}
             >
-                <View style={styles.centeredView}>
-                    <View style={styles.modalView}>
-                        <Text style={styles.modalTitleText}>Fuel consumption:</Text>
-                        <Text style={styles.modalTextConsumption}>{consumption}</Text>
-                        <Text style={styles.modalText}>l/100km</Text>
-                        <TouchableOpacity
-                            style={styles.submitButton}
-                            onPress={onModalSubmit}
-                        >
-                            <Text style={styles.submitButtonText}>Ok</Text>
-                        </TouchableOpacity>
-                    </View>
+                <View style={styles.modalView}>
+                    <Text style={styles.modalTitleText}>Fuel consumption:</Text>
+                    <Text style={styles.modalTextConsumption}>{consumption}</Text>
+                    <Text style={styles.modalText}>l/100km</Text>
+                    <TouchableOpacity
+                        style={styles.submitButton}
+                        onPress={onModalSubmit}
+                    >
+                        <Text style={styles.submitButtonText}>Ok</Text>
+                    </TouchableOpacity>
                 </View>
             </Modal>
 
