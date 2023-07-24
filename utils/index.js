@@ -7,16 +7,7 @@ import {
     FlatList 
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-
-
-
-const checkImageURL = (url) => {
-    if (!url) return false
-    else {
-        const pattern = new RegExp('^https?:\\/\\/.+\\.(png|jpg|jpeg|bmp|gif|webp)$', 'i');
-        return pattern.test(url);
-    }
-};
+import backupData from '../backupData';
 
 const deductMSDays = (date, days) =>  {
     let ms = days * 86400000;
@@ -25,11 +16,15 @@ const deductMSDays = (date, days) =>  {
 
 const getRecords = async () => {
     try {
-        const jsonValue = await AsyncStorage.getItem('@refueling')
+        let jsonValue = await AsyncStorage.getItem('@refueling')
+        if (jsonValue == null) {
+            await AsyncStorage.setItem('@refueling', JSON.stringify(backupData)); 
+            jsonValue = await AsyncStorage.getItem('@refueling');
+            alert('backup data restored')
+        } 
         return jsonValue != null ? JSON.parse(jsonValue) : null;
     } catch(e) {
-        // Alert.alert('Error while geting records')
-        console.log(e);
+        alert(e);
     }
 }
 
@@ -38,7 +33,14 @@ const storeRecords = async (value) => {
         const jsonValue = JSON.stringify(value)
         await AsyncStorage.setItem('@refueling', jsonValue)
     } catch (e) {
-        Alert.alert(e)
+        alert(e)
+    }
+}
+const removeRecords = async () => {
+    try {
+        await AsyncStorage.removeItem('@refueling')
+    } catch (e) {
+        alert(e)
     }
 }
 
@@ -50,4 +52,4 @@ const calculateCost = (records) => {
     }, 0);
 }
 
-export { getRecords, calculateCost, storeRecords }
+export { getRecords, calculateCost, storeRecords, removeRecords }

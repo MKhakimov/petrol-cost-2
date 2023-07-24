@@ -7,7 +7,7 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-import backupData from '../backupData';
+// import backupData from '../backupData';
 import HistoryCard from './HistoryCard';
 import styles from '../styles/history.style';
 import { getRecords, calculateCost } from '../utils';
@@ -20,7 +20,7 @@ const History = () => {
     useEffect(() => {
         (async function () {
             const recordsData = await getRecords();
-            setRecords(recordsData || backupData || []); //TEMP: deprecate backupData
+            setRecords(recordsData); //TEMP: deprecate backupData
         })();
     }, [])
 

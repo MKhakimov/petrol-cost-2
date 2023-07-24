@@ -6,7 +6,7 @@ import { COLORS, icons, images, SIZES } from '../constants';
 import { ScreenHeaderBtn, History, DrawerMenu } from '../components';
 
 const Home = () => {
-    const [modalVisible, setModalVisible] = useState(true);
+    const [modalVisible, setModalVisible] = useState(false);
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>

@@ -3,6 +3,7 @@ import { View, Modal, Text, TouchableOpacity } from 'react-native';
 import styles from '../styles/menu-drawer.styles';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
+import { removeRecords } from '../utils';
 
 const DrawerMenu = ({visiabele, onClose}) => {
     
@@ -41,12 +42,6 @@ const DrawerMenu = ({visiabele, onClose}) => {
                 </TouchableOpacity>
                 
                 <Text style={styles.title}>Menu</Text>
-                {/* <DocumentPicker /> */}
-
-                {/* <Text> Downloads Folder: {downloadsFolder}</Text>
-      <Text>Documents folder: {documentsFolder}</Text>
-      <Text>External storage: {externalDirectory}</Text> */}
-
 
                 <TouchableOpacity onPress={pickDocument}>
                     <Text style={styles.menuItemLabel}>Pick avatar</Text>
@@ -61,6 +56,9 @@ const DrawerMenu = ({visiabele, onClose}) => {
                 )}
                 <TouchableOpacity onPress={() => {}}>
                     <Text style={styles.menuItemLabel}>Export backup file</Text>
+                </TouchableOpacity>
+                <TouchableOpacity onPress={() => { removeRecords() }}>
+                    <Text style={styles.menuItemLabel}>Clear data</Text>
                 </TouchableOpacity>
             </View>
         </Modal>
