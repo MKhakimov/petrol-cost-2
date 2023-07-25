@@ -39,10 +39,10 @@ const History = () => {
                 </View>
                 <TouchableOpacity style={styles.headerBtnContainer} onPress={() => router.push(`/gas-station`)}>
                     <Image 
-                        source={{ uri: 'https://cdn-icons-png.flaticon.com/512/10872/10872219.png' }}
+                        source={{ uri: 'https://www.pngmart.com/files/7/Gas-Station-PNG-Free-Download.png' }}
                         resizeMode="contain"
                         style={styles.headerBtn}
-                    />
+                    /> 
                 </TouchableOpacity>
             </View>
             <View style={styles.cardsContainer}>
