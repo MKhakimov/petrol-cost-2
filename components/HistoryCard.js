@@ -13,17 +13,19 @@ const HistoryCard = ({ record }) => {
                     resizeMode="contain"
                     style={styles.logoImage} 
                 />
+                <Text style={styles.logoAi}>{record.ai}</Text>
             </TouchableOpacity>
 
             <View style={styles.textContainer}>
                 <Text style={styles.header} numberOfLines={1}>
                     {date.toDateString()}
                 </Text>
+                <Text style={styles.text}>{record.liters} liters - {record.cost} sum</Text>
                 <Text style={styles.text}>Odometer: {record.odometer}km</Text>
-                <Text style={styles.text}>{record.liters} liters</Text>
-                <Text style={styles.text}>Ai {record.ai}</Text>
-                <Text style={styles.text}>{record.cost} sum</Text>
-                <Text style={styles.text}>Сonsumption: {record.consumption}</Text>
+                <View style={styles.consumption}>
+                    <Text style={styles.text}>Сonsumption: {record.consumption}</Text>
+                    <Text style={[styles.text, styles.consumptionLabel]}>l/100km</Text>
+                </View>
             </View>
         </TouchableOpacity>
     )

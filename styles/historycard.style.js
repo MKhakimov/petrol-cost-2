@@ -16,6 +16,7 @@ const styles = StyleSheet.create({
     shadowColor: COLORS.white,
   },
   logoContainer: {
+    // position: 'relative',
     width: 50,
     height: 50,
     backgroundColor: COLORS.white,
@@ -27,6 +28,15 @@ const styles = StyleSheet.create({
     width: "70%",
     height: "70%",
   },
+  logoAi: {
+    position: 'absolute',
+    fontSize: SIZES.small + 2,
+    // fontSize: SIZES.medium,
+    fontFamily: "DMRegular",
+    color: COLORS.gray,
+    // marginTop: 3,
+    top: 23
+  },
   textContainer: {
     flex: 1,
     marginHorizontal: SIZES.medium,
@@ -37,11 +47,23 @@ const styles = StyleSheet.create({
     color: COLORS.primary,
   },
   text: {
-    fontSize: SIZES.small + 2,
+    fontSize: SIZES.small + 3,
+    // fontSize: SIZES.medium,
     fontFamily: "DMRegular",
     color: COLORS.gray,
     marginTop: 3,
-    textTransform: "capitalize",
+    // textTransform: "capitalize",
+  },
+  consumption: {
+    flexDirection: 'row',
+  },
+  consumptionLabel: {
+    fontSize: SIZES.small-4,
+    // // fontSize: SIZES.medium,
+    // fontFamily: "DMRegular",
+    // color: COLORS.gray,
+    // marginTop: 3,
+    // textTransform: "capitalize",
   },
 });
 
