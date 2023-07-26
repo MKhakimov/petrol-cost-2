@@ -1,12 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { View, ScrollView, SafeAreaView } from 'react-native';
 import { Stack } from 'expo-router';
 
 import { COLORS, icons, images, SIZES } from '../constants';
 import { ScreenHeaderBtn, History, DrawerMenu } from '../components';
+import { getAvatarUri } from '../utils';
 
 const Home = () => {
     const [modalVisible, setModalVisible] = useState(false);
+    const [avatar, setAvatar] = useState(images.profile);
+    useEffect(() => {
+        (async () => {
+            const avatarUri = await getAvatarUri();
+            console.log(avatarUri);
+            if (avatarUri) setAvatar(avatarUri);
+        })()
+    }, [])
+
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
@@ -18,7 +28,7 @@ const Home = () => {
                         <ScreenHeaderBtn handlePress={() => {setModalVisible(true)}} iconUrl={icons.menu} dimension="60%"/>
                     ),
                     headerRight: () => (
-                        <ScreenHeaderBtn iconUrl={images.profile} dimension="100%"/>
+                        <ScreenHeaderBtn iconUrl={avatar} dimension="100%"/>
                     ),
                     headerTitle: "PetrolCost 2",
                     headerTitleAlign: "center"

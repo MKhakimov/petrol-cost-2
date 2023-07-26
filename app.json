@@ -2,10 +2,10 @@
   "expo": {
     "plugins": [
         [
-          "expo-media-library",
+          "expo-image-picker",
           {
-            "photosPermission": "Allow $(PRODUCT_NAME) to access your photos.",
-            "savePhotosPermission": "Allow $(PRODUCT_NAME) to save photos.",
+            "photosPermission": "Allow app to access your photos.",
+            "savePhotosPermission": "Allow app to save photos.",
             "isAccessMediaLocationEnabled": true
           }
         ]

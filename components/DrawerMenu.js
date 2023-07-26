@@ -1,15 +1,15 @@
 import { useState, useContext } from 'react';
-import { View, Modal, Text, TouchableOpacity } from 'react-native';
+import { View, Modal, Text, TouchableOpacity, Image } from 'react-native';
 import styles from '../styles/menu-drawer.styles';
 import RecordsContext from '../context/RecordsContext';
 
-
-import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument, asyncAlert } from '../utils';
+import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument, asyncAlert, pickImage } from '../utils';
 
 const DrawerMenu = ({visiabele, onClose}) => {
     const [records, setRecords] = useContext(RecordsContext);
     const [selectedImportFile, setSelectedImportFile] = useState('');
-
+    const [image, setImage] = useState(null);
+    
     const restoreData = async () => {
         removeRecords();
         const restoredData = await restoreFromFile(selectedImportFile);
@@ -34,7 +34,7 @@ const DrawerMenu = ({visiabele, onClose}) => {
                 
                 <Text style={styles.title}>Menu</Text>
 
-                <TouchableOpacity onPress={() => {}}>
+                <TouchableOpacity onPress={() => { pickImage(setImage) }}>
                     <Text style={styles.menuItemLabel}>Pick avatar</Text>
                 </TouchableOpacity>
 

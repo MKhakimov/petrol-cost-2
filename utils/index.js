@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import backupData from '../backupData';
 import * as FileSystem from 'expo-file-system';
 import * as DocumentPicker from 'expo-document-picker';
+import * as ImagePicker from 'expo-image-picker';
 
 import { Alert } from 'react-native';
 
@@ -94,6 +95,40 @@ const asyncAlert = () => {
     })
 };
 
+const pickImage = async (setImage) => {
+    // No permissions request is necessary for launching the image library
+    let result = await ImagePicker.launchImageLibraryAsync({
+        mediaTypes: ImagePicker.MediaTypeOptions.All,
+        allowsEditing: true,
+        quality: 1,
+    });
+
+    console.log(result);
+
+    if (!result.canceled) {
+      setImage(result.assets[0].uri);
+    }
+    storeAvatarUri(result.assets[0].uri)
+};
+
+
+const storeAvatarUri = async (uri) => {
+    try {
+        await AsyncStorage.setItem('@PCAvatar', uri);
+    } catch (e) {
+        alert(e)
+    }
+}
+
+const getAvatarUri = async () => {
+    try {
+        let uri = await AsyncStorage.getItem('@PCAvatar');
+        return uri || '';
+    } catch(e) {
+        alert(e);
+    }
+}
+
 export { 
     getRecords,
     calculateCost,
@@ -102,5 +137,8 @@ export {
     exportRecords,
     restoreFromFile,
     pickDocument,
-    asyncAlert
+    asyncAlert,
+    pickImage,
+    getAvatarUri,
+    storeAvatarUri
 }
