@@ -4,7 +4,7 @@ import styles from '../styles/menu-drawer.styles';
 import RecordsContext from '../context/RecordsContext';
 
 
-import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument } from '../utils';
+import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument, asyncAlert } from '../utils';
 
 const DrawerMenu = ({visiabele, onClose}) => {
     const [records, setRecords] = useContext(RecordsContext);
@@ -15,6 +15,14 @@ const DrawerMenu = ({visiabele, onClose}) => {
         const restoredData = await restoreFromFile(selectedImportFile);
         storeRecords(restoredData);
         setSelectedImportFile('');
+    }
+
+    const requestConfirmation = async () => {
+        const res = await asyncAlert();
+        if (!res) return;
+        removeRecords(); 
+        setRecords([]);
+        alert('Done');
     }
 
     return (
@@ -47,7 +55,7 @@ const DrawerMenu = ({visiabele, onClose}) => {
                     <Text style={styles.menuItemLabel}>Create backup file</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity onPress={() => { removeRecords(), setRecords([]) }}>
+                <TouchableOpacity onPress={ requestConfirmation }>
                     <Text style={styles.menuItemLabel}>Clear data</Text>
                 </TouchableOpacity>
             </View>

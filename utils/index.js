@@ -78,6 +78,20 @@ const pickDocument = async (setState) => {
     setState(result.uri);
 };
 
+const asyncAlert = () => {
+    return new Promise(resolve => {
+        Alert.alert(
+            'Remove',
+            'Sure?',
+            [
+                {text: 'YES', onPress: () => resolve(true) },
+                {text: 'NO', onPress: () => resolve(false) }
+            ],
+            { cancelable: false }
+        )
+    })
+};
+
 export { 
     getRecords,
     calculateCost,
@@ -85,5 +99,6 @@ export {
     removeRecords,
     exportRecords,
     restoreFromFile,
-    pickDocument 
+    pickDocument,
+    asyncAlert
 }
