@@ -13,15 +13,19 @@ const deductMSDays = (date, days) =>  {
     let ms = days * 86400000;
     return date - ms
 }
+import * as FileSystem from 'expo-file-system';
+const { StorageAccessFramework } = FileSystem;
+
+
+const getBackupData = async () => {
+    await AsyncStorage.setItem('@refueling', JSON.stringify(backupData)); 
+    jsonValue = await AsyncStorage.getItem('@refueling');
+    alert('backup data restored')
+}
 
 const getRecords = async () => {
     try {
         let jsonValue = await AsyncStorage.getItem('@refueling')
-        if (jsonValue == null) {
-            await AsyncStorage.setItem('@refueling', JSON.stringify(backupData)); 
-            jsonValue = await AsyncStorage.getItem('@refueling');
-            alert('backup data restored')
-        } 
         return jsonValue != null ? JSON.parse(jsonValue) : null;
     } catch(e) {
         alert(e);
@@ -52,4 +56,12 @@ const calculateCost = (records) => {
     }, 0);
 }
 
-export { getRecords, calculateCost, storeRecords, removeRecords }
+const writeTestFile = async () => {
+    try {
+        await StorageAccessFramework.writeAsStringAsync();
+    } catch (error) {
+        alert(error)
+    }
+}
+
+export { getRecords, calculateCost, storeRecords, removeRecords, writeTestFile }
