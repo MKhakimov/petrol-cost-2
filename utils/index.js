@@ -3,6 +3,8 @@ import backupData from '../backupData';
 import * as FileSystem from 'expo-file-system';
 import * as DocumentPicker from 'expo-document-picker';
 
+import { Alert } from 'react-native';
+
 const deductMSDays = (date, days) =>  {
     let ms = days * 86400000;
     return date - ms

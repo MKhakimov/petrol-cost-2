@@ -1,12 +1,29 @@
+import { useContext } from 'react';
 import { View, Text, TouchableOpacity, Image } from 'react-native';
 
 import styles from '../styles/historycard.style';
-
+import RecordsContext from '../context/RecordsContext';
+import { storeRecords, getRecords, asyncAlert } from '../utils';
 
 const HistoryCard = ({ record }) => {
     const date = new Date(+record.date);
+    const [records, setRecords] = useContext(RecordsContext);
+
+    const removeRecord = async (record) => {
+        const res = await asyncAlert();
+        if (!res) return;
+        const newRecords = [...records];
+        newRecords.splice(records.indexOf(record), 1);
+        (async function () {
+            await storeRecords(newRecords);
+            const freshRecords = await getRecords();
+            setRecords(freshRecords);
+            alert('Record removed!')
+        })();
+    }
+
     return (
-        <TouchableOpacity style={styles.container} onPress={() => {}}>
+        <TouchableOpacity style={styles.container} onPress={() => {}} onLongPress={() => removeRecord(record)}>
             <TouchableOpacity style={styles.logoContainer} >
                 <Image 
                     source={{ uri: 'https://w7.pngwing.com/pngs/959/772/png-transparent-motor-oil-petroleum-lubricant-graphy-a-drop-of-oil-miscellaneous-orange-diesel-fuel-thumbnail.png' }}
