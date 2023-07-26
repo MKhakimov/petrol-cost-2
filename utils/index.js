@@ -1,21 +1,12 @@
-import {
-    StyleSheet,
-    Text,
-    View,
-    TouchableOpacity,
-    Alert,
-    FlatList 
-} from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import backupData from '../backupData';
+import * as FileSystem from 'expo-file-system';
+import * as DocumentPicker from 'expo-document-picker';
 
 const deductMSDays = (date, days) =>  {
     let ms = days * 86400000;
     return date - ms
 }
-import * as FileSystem from 'expo-file-system';
-const { StorageAccessFramework } = FileSystem;
-
 
 const getBackupData = async () => {
     await AsyncStorage.setItem('@refueling', JSON.stringify(backupData)); 
@@ -25,7 +16,7 @@ const getBackupData = async () => {
 
 const getRecords = async () => {
     try {
-        let jsonValue = await AsyncStorage.getItem('@refueling')
+        let jsonValue = await AsyncStorage.getItem('@refueling');
         return jsonValue != null ? JSON.parse(jsonValue) : null;
     } catch(e) {
         alert(e);
@@ -34,15 +25,16 @@ const getRecords = async () => {
 
 const storeRecords = async (value) => {
     try {
-        const jsonValue = JSON.stringify(value)
-        await AsyncStorage.setItem('@refueling', jsonValue)
+        const jsonValue = JSON.stringify(value);
+        await AsyncStorage.setItem('@refueling', jsonValue);
     } catch (e) {
         alert(e)
     }
 }
+
 const removeRecords = async () => {
     try {
-        await AsyncStorage.removeItem('@refueling')
+        await AsyncStorage.removeItem('@refueling');
     } catch (e) {
         alert(e)
     }
@@ -56,12 +48,42 @@ const calculateCost = (records) => {
     }, 0);
 }
 
-const writeTestFile = async () => {
-    try {
-        await StorageAccessFramework.writeAsStringAsync();
-    } catch (error) {
-        alert(error)
+const exportRecords = async (content) => {
+    const permissions = await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
+    if (permissions.granted) {
+        let uri = FileSystem.cacheDirectory + "backup.txt";
+        await FileSystem.writeAsStringAsync(uri, content, { encoding: FileSystem.EncodingType.UTF8 });
+        const base64 = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
+        await FileSystem.StorageAccessFramework.createFileAsync(permissions.directoryUri, 'PetrolCostBackup.txt', 'txt')
+        .then(async (uri) => {
+            await FileSystem.writeAsStringAsync(uri, base64, { encoding: FileSystem.EncodingType.Base64 });
+            alert('Done');
+        })
+        .catch(e => console.log(e));
     }
 }
 
-export { getRecords, calculateCost, storeRecords, removeRecords, writeTestFile }
+const restoreFromFile = async (selectedImportFile) => {
+    try {
+        const res = await FileSystem.readAsStringAsync(selectedImportFile);
+        alert('Done');
+        return JSON.parse(res);
+    } catch (error) {
+        alert(error);
+    }
+}
+
+const pickDocument = async (setState) => {
+    let result = await DocumentPicker.getDocumentAsync({copyToCacheDirectory: true });
+    setState(result.uri);
+};
+
+export { 
+    getRecords,
+    calculateCost,
+    storeRecords,
+    removeRecords,
+    exportRecords,
+    restoreFromFile,
+    pickDocument 
+}
