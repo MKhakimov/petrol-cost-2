@@ -25,7 +25,7 @@ const Home = () => {
                 }}
             />
             <DrawerMenu visiabele={modalVisible} onClose={() => setModalVisible(false)}/>
-            <ScrollView showsVerticalScrollIndicator={false}>
+            <ScrollView showsVerticalScrollIndicator={true}>
                 <View style={{ flex: 1, padding: SIZES.medium }}>
                     <History/>
                 </View>

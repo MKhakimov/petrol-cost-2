@@ -20,14 +20,14 @@ const styles = StyleSheet.create({
     headerBtnContainer: {
         width: 50,
         height: 50,
-        backgroundColor: COLORS.white,
+        backgroundColor: COLORS.tertiary,
         borderRadius: SIZES.small,
         justifyContent: "center",
         alignItems: "center",
     },
     headerBtn: {
-        width: "80%",
-        height: "80%"
+        width: "50%",
+        height: "50%"
     },
     cardsContainer: {
         marginTop: SIZES.medium,

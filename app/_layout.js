@@ -1,11 +1,20 @@
 import { Stack } from 'expo-router';
-import { useCallback } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
+import RecordsContext from '../context/RecordsContext'
+import { getRecords } from '../utils';
+
 
 SplashScreen.preventAutoHideAsync();
 
 const Layout = () => {
+    const [records, setRecords] = useState(null);
+    useEffect(() => { 
+        getRecords().then(data => setRecords(data)) 
+    }, [])
+
+
     const [fontsLoaded] = useFonts({
         DMBold: require('../assets/fonts/DMSans-Bold.ttf'),
         DMMedium: require('../assets/fonts/DMSans-Medium.ttf'),
@@ -20,7 +29,11 @@ const Layout = () => {
 
     if (!fontsLoaded) return null;
 
-    return <Stack onLayout={onLayoutRootView} />;
+    return (
+        <RecordsContext.Provider value={[records, setRecords]}>
+            <Stack onLayout={onLayoutRootView} />
+        </RecordsContext.Provider>
+    );
 }
 
 export default Layout;

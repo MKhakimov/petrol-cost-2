@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useContext } from 'react';
 import {
     Text,
     View,
@@ -8,20 +8,15 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
-import { getRecords, storeRecords } from '../utils';
+import RecordsContext from '../context/RecordsContext';
+import { storeRecords } from '../utils';
 import styles from '../styles/gas-station.style.';
 import { COLORS } from '../constants';
 
 const Home = () => {
     const router = useRouter();
     
-    const [records, setRecords] = useState([]);
-    useEffect(() => {
-        (async function () {
-            const records = await getRecords();
-            setRecords(records);
-        })();
-    }, [])
+    const [records, setRecords] = useContext(RecordsContext);
 
     const ref_input2 = useRef();
     const ref_input3 = useRef();
@@ -36,7 +31,7 @@ const Home = () => {
     const [consumption, setConsumption] = useState(0);
 
     const onSubmit = async () => {
-        if (liters !== '' && cost !== '' && odometer !== '') {
+        if (liters !== '' && cost !== '' && odometer !== '' && ai !== '') {
             if (records && records.length > 0) {
                 const previousOdometer = +records[0].odometer;
                 const newConsumption = Math.round(((100*liters)/(+odometer-previousOdometer) + Number.EPSILON) * 100) / 100;
@@ -44,10 +39,10 @@ const Home = () => {
                 const newRecords = [{ date: Date.now(), liters, cost, ai, odometer, consumption: newConsumption }, ...records ];
                 await storeRecords(newRecords);
                 setRecords(newRecords);
-                setModalVisible(!modalVisible)
+                setModalVisible(!modalVisible);
             } else {
                 await storeRecords([{ date: Date.now(), liters, cost, ai, odometer, consumption: 0 }]);
-                router.push('/')
+                router.push('/');
             }
         }
     }

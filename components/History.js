@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useContext } from 'react';
 import {
   Text,
   View,
@@ -7,22 +7,16 @@ import {
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
+import RecordsContext from '../context/RecordsContext';
 import HistoryCard from './HistoryCard';
 import styles from '../styles/history.style';
-import { getRecords, calculateCost } from '../utils';
+import { calculateCost } from '../utils';
 
 
 const History = () => {
     const router = useRouter();
-    const [monthCost, setMonthCost] = useState(0)
-    const [records, setRecords] = useState(null)
-    useEffect(() => {
-        (async function () {
-            const recordsData = await getRecords();
-            setRecords(recordsData);
-        })();
-    }, [])
-
+    const [monthCost, setMonthCost] = useState(0);
+    const [records] = useContext(RecordsContext);
     useEffect(() => {
         if (!records) return;
         setMonthCost(calculateCost(records));
