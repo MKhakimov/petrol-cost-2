@@ -18,8 +18,9 @@ const History = () => {
     const [monthCost, setMonthCost] = useState(0);
     const [records] = useContext(RecordsContext);
     useEffect(() => {
-        if (!records) return;
-        setMonthCost(calculateCost(records));
+        records 
+        ? setMonthCost(calculateCost(records))
+        : setMonthCost(0)
     }, [records]);
 
     return (
