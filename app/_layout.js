@@ -10,10 +10,10 @@ SplashScreen.preventAutoHideAsync();
 
 const Layout = () => {
     const [records, setRecords] = useState(null);
-    useEffect(() => { 
+    useEffect(() => { updateRecords() }, [])
+    const updateRecords = () => {
         getRecords().then(data => setRecords(data)) 
-    }, [])
-
+    }
 
     const [fontsLoaded] = useFonts({
         DMBold: require('../assets/fonts/DMSans-Bold.ttf'),
@@ -30,7 +30,7 @@ const Layout = () => {
     if (!fontsLoaded) return null;
 
     return (
-        <RecordsContext.Provider value={[records, setRecords]}>
+        <RecordsContext.Provider value={[records, setRecords, updateRecords]}>
             <Stack onLayout={onLayoutRootView} />
         </RecordsContext.Provider>
     );

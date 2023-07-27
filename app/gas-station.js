@@ -16,7 +16,7 @@ import { COLORS } from '../constants';
 const Home = () => {
     const router = useRouter();
     
-    const [records, setRecords] = useContext(RecordsContext);
+    const [records, setRecords, updateRecords] = useContext(RecordsContext);
 
     const ref_input2 = useRef();
     const ref_input3 = useRef();
@@ -38,7 +38,7 @@ const Home = () => {
                 setConsumption(newConsumption);
                 const newRecords = [{ date: Date.now(), liters, cost, ai, odometer, consumption: newConsumption }, ...records ];
                 await storeRecords(newRecords);
-                setRecords(newRecords);
+                updateRecords();
                 setModalVisible(!modalVisible);
             } else {
                 await storeRecords([{ date: Date.now(), liters, cost, ai, odometer, consumption: 0 }]);

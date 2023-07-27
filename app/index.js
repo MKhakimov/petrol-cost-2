@@ -34,7 +34,7 @@ const Home = () => {
                     headerTitleAlign: "center"
                 }}
             />
-            <DrawerMenu visiabele={modalVisible} onClose={() => setModalVisible(false)}/>
+            <DrawerMenu visiabele={modalVisible} closeModal={() => setModalVisible(false)}/>
             <ScrollView showsVerticalScrollIndicator={true}>
                 <View style={{ flex: 1, padding: SIZES.medium }}>
                     <History/>

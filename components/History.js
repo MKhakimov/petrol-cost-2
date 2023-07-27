@@ -27,7 +27,6 @@ const History = () => {
         <View style={styles.container}>
             <View style={styles.header}>
                 <View>
-                    {/* <Text style={styles.headerTitle}>Hello Max</Text> */}
                     <Text style={styles.headerTitle}>
                         Last month spent {monthCost} sum
                     </Text>

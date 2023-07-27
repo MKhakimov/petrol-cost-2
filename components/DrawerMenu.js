@@ -1,12 +1,12 @@
 import { useState, useContext } from 'react';
-import { View, Modal, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Modal, Text, TouchableOpacity, Image, Alert } from 'react-native';
 import styles from '../styles/menu-drawer.styles';
 import RecordsContext from '../context/RecordsContext';
 
 import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument, asyncAlert, pickImage } from '../utils';
 
-const DrawerMenu = ({visiabele, onClose}) => {
-    const [records, setRecords] = useContext(RecordsContext);
+const DrawerMenu = ({visiabele, closeModal}) => {
+    const [records, setRecords, updateRecords] = useContext(RecordsContext);
     const [selectedImportFile, setSelectedImportFile] = useState('');
     const [image, setImage] = useState(null);
     
@@ -14,21 +14,32 @@ const DrawerMenu = ({visiabele, onClose}) => {
         removeRecords();
         const restoredData = await restoreFromFile(selectedImportFile);
         storeRecords(restoredData);
+        updateRecords();
         setSelectedImportFile('');
+        closeModal();
     }
 
-    const requestConfirmation = async () => {
-        const res = await asyncAlert();
-        if (!res) return;
-        removeRecords(); 
-        setRecords([]);
-        alert('Done');
+    const requestConfirmation = () => {
+        Alert.alert(
+            'Remove all records?',
+            'Make sure the backup has been created. Otherwise, the information will be lost.',
+            [{text: 'Confirm', onPress: removeAllRecords }, {text: 'Cancel' }],
+            { cancelable: false }
+        )
     }
+    const removeAllRecords = () => {
+        removeRecords(); 
+        updateRecords();
+        // setRecords([]);
+        closeModal();
+        Alert.alert('All records removed', '', [{text: 'OK'}]);
+    }
+    
 
     return (
         <Modal animationType="fade" transparent={true} visible={visiabele}>
             <View style={styles.modalView}>
-                <TouchableOpacity style={styles.closeButton} onPress={onClose}>
+                <TouchableOpacity style={styles.closeButton} onPress={closeModal}>
                     <Text style={styles.closeButtonText}>x</Text>
                 </TouchableOpacity>
                 
