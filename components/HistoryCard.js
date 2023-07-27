@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { View, Text, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
 
 import styles from '../styles/historycard.style';
 import RecordsContext from '../context/RecordsContext';
@@ -18,7 +18,7 @@ const HistoryCard = ({ record }) => {
             await storeRecords(newRecords);
             const freshRecords = await getRecords();
             setRecords(freshRecords);
-            alert('Record removed!')
+            Alert.alert(`Record ${date.toDateString()} removed`, '', [{text: 'OK'}]);
         })();
     }
 

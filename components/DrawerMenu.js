@@ -1,5 +1,5 @@
 import { useState, useContext } from 'react';
-import { View, Modal, Text, TouchableOpacity, Image, Alert } from 'react-native';
+import { View, Modal, Text, TouchableOpacity, Alert } from 'react-native';
 import styles from '../styles/menu-drawer.styles';
 import RecordsContext from '../context/RecordsContext';
 
