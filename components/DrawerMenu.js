@@ -3,12 +3,11 @@ import { View, Modal, Text, TouchableOpacity, Image, Alert } from 'react-native'
 import styles from '../styles/menu-drawer.styles';
 import RecordsContext from '../context/RecordsContext';
 
-import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument, asyncAlert, pickImage } from '../utils';
+import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument, storeAvatarUri, pickImage } from '../utils';
 
-const DrawerMenu = ({visiabele, closeModal}) => {
-    const [records, setRecords, updateRecords] = useContext(RecordsContext);
+const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
+    const [records, updateRecords] = useContext(RecordsContext);
     const [selectedImportFile, setSelectedImportFile] = useState('');
-    const [image, setImage] = useState(null);
     
     const restoreData = async () => {
         removeRecords();
@@ -27,15 +26,21 @@ const DrawerMenu = ({visiabele, closeModal}) => {
             { cancelable: false }
         )
     }
+
     const removeAllRecords = () => {
         removeRecords(); 
         updateRecords();
-        // setRecords([]);
         closeModal();
         Alert.alert('All records removed', '', [{text: 'OK'}]);
     }
-    
 
+    const pickAvatar = async () => {
+        const imageUri = await pickImage();
+        await storeAvatarUri(imageUri);
+        updateAvatar();
+        closeModal();
+    }
+    
     return (
         <Modal animationType="fade" transparent={true} visible={visiabele}>
             <View style={styles.modalView}>
@@ -45,7 +50,7 @@ const DrawerMenu = ({visiabele, closeModal}) => {
                 
                 <Text style={styles.title}>Menu</Text>
 
-                <TouchableOpacity onPress={() => { pickImage(setImage) }}>
+                <TouchableOpacity onPress={pickAvatar}>
                     <Text style={styles.menuItemLabel}>Pick avatar</Text>
                 </TouchableOpacity>
 

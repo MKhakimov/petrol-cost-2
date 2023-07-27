@@ -9,12 +9,12 @@ import { getAvatarUri } from '../utils';
 const Home = () => {
     const [modalVisible, setModalVisible] = useState(false);
     const [avatar, setAvatar] = useState(images.profile);
+    const updateAvatar = async () => {
+        const avatarUri = await getAvatarUri();
+        if (avatarUri) setAvatar(avatarUri);
+    }
     useEffect(() => {
-        (async () => {
-            const avatarUri = await getAvatarUri();
-            console.log(avatarUri);
-            if (avatarUri) setAvatar(avatarUri);
-        })()
+        updateAvatar();
     }, [])
 
 
@@ -34,7 +34,7 @@ const Home = () => {
                     headerTitleAlign: "center"
                 }}
             />
-            <DrawerMenu visiabele={modalVisible} closeModal={() => setModalVisible(false)}/>
+            <DrawerMenu visiabele={modalVisible} closeModal={() => setModalVisible(false)} updateAvatar={updateAvatar}/>
             <ScrollView showsVerticalScrollIndicator={true}>
                 <View style={{ flex: 1, padding: SIZES.medium }}>
                     <History/>
