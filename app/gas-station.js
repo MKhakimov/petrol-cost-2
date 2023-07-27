@@ -42,6 +42,7 @@ const Home = () => {
                 setModalVisible(!modalVisible);
             } else {
                 await storeRecords([{ date: Date.now(), liters, cost, ai, odometer, consumption: 0 }]);
+                updateRecords();
                 router.push('/');
             }
         }
