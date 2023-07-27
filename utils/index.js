@@ -59,8 +59,7 @@ const exportRecords = async (content) => {
         const base64 = await FileSystem.readAsStringAsync(uri, { encoding: FileSystem.EncodingType.Base64 });
         await FileSystem.StorageAccessFramework.createFileAsync(permissions.directoryUri, 'PetrolCostBackup.txt', 'txt')
         .then(async (uri) => {
-            await FileSystem.writeAsStringAsync(uri, base64, { encoding: FileSystem.EncodingType.Base64 });
-            alert('Done');
+            return await FileSystem.writeAsStringAsync(uri, base64, { encoding: FileSystem.EncodingType.Base64 });
         })
         .catch(e => console.log(e));
     }

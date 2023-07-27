@@ -18,6 +18,11 @@ const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
         closeModal();
     }
 
+    const createBackup = async () => {
+        await exportRecords(JSON.stringify(records));
+        Alert.alert('Backup file created', '', [{text: 'OK'}]);
+    }
+
     const requestConfirmation = () => {
         Alert.alert(
             'Remove all records?',
@@ -67,7 +72,7 @@ const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
                     </TouchableOpacity>
                 )}
 
-                <TouchableOpacity onPress={() => exportRecords(JSON.stringify(records))}>
+                <TouchableOpacity onPress={createBackup}>
                     <Text style={styles.menuItemLabel}>Create backup file</Text>
                 </TouchableOpacity>
 
