@@ -33,8 +33,8 @@ const History = () => {
                 </View>
                 <TouchableOpacity style={styles.headerBtnContainer} onPress={() => router.push(`/gas-station`)}>
                     <Image 
-                        source={{ uri: 'https://www.pngmart.com/files/7/Gas-Station-PNG-Free-Download.png' }}
-                        resizeMode="contain"
+                        source={{ uri: 'https://e7.pngegg.com/pngimages/673/605/png-clipart-biofuel-gasoline-oil-refinery-petroleum-others-miscellaneous-fuel-pump-thumbnail.png' }}
+                        resizeMode="stretch"
                         style={styles.headerBtn}
                     /> 
                 </TouchableOpacity>

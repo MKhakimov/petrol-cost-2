@@ -1,28 +1,29 @@
 {
-  "expo": {
-    "plugins": [
-        [
-          "expo-image-picker",
-          {
-            "photosPermission": "Allow app to access your photos.",
-            "savePhotosPermission": "Allow app to save photos.",
-            "isAccessMediaLocationEnabled": true
-          }
-        ]
-      ],
-    "scheme": "acme",
-    "web": {
-      "bundler": "metro"
-    },
-    "name": "PetrolCost2",
-    "slug": "PetrolCost2",
-    "extra": {
-      "eas": {
-        "projectId": "37552f85-67f8-4b59-ad94-93be54fb54d8"
-      }
-    },
-    "android": {
-      "package": "com.max_nickzanyat.PetrolCost2"
+    "expo": {
+        "plugins": [
+            [
+                "expo-image-picker",
+                {
+                    "photosPermission": "Allow app to access your photos.",
+                    "savePhotosPermission": "Allow app to save photos.",
+                    "isAccessMediaLocationEnabled": true
+                }
+            ]
+        ],
+        "scheme": "acme",
+        "web": {
+            "bundler": "metro"
+        },
+        "name": "PetrolCost2",
+        "icon": "./assets/appIcon.png",
+        "slug": "PetrolCost2",
+        "extra": {
+            "eas": {
+            "projectId": "37552f85-67f8-4b59-ad94-93be54fb54d8"
+            }
+        },
+        "android": {
+            "package": "com.max_nickzanyat.PetrolCost2"
+        }
     }
-  }
 }

@@ -30,12 +30,11 @@ const styles = StyleSheet.create({
   },
   logoAi: {
     position: 'absolute',
-    fontSize: SIZES.small + 2,
-    // fontSize: SIZES.medium,
+    fontSize: SIZES.small,
     fontFamily: "DMRegular",
-    color: COLORS.gray,
-    // marginTop: 3,
-    top: 23
+    color: COLORS.primary,
+    top: 30,
+    right: 8
   },
   textContainer: {
     flex: 1,

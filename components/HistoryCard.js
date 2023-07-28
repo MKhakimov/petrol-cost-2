@@ -26,7 +26,7 @@ const HistoryCard = ({ record }) => {
         <TouchableOpacity style={styles.container} onPress={() => {}} onLongPress={() => removeRecord(record)}>
             <TouchableOpacity style={styles.logoContainer} >
                 <Image 
-                    source={{ uri: 'https://w7.pngwing.com/pngs/959/772/png-transparent-motor-oil-petroleum-lubricant-graphy-a-drop-of-oil-miscellaneous-orange-diesel-fuel-thumbnail.png' }}
+                    source={{ uri: 'https://cdn4.iconfinder.com/data/icons/motorcycle-6/32/oil-water-fuel-gasoline-drop-drops-512.png' }}
                     resizeMode="contain"
                     style={styles.logoImage} 
                 />
