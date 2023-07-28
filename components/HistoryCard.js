@@ -4,6 +4,7 @@ import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
 import styles from '../styles/historycard.style';
 import RecordsContext from '../context/RecordsContext';
 import { storeRecords, getRecords, asyncAlert } from '../utils';
+import { icons } from '../constants';
 
 const HistoryCard = ({ record }) => {
     const date = new Date(+record.date);
@@ -26,7 +27,7 @@ const HistoryCard = ({ record }) => {
         <TouchableOpacity style={styles.container} onPress={() => {}} onLongPress={() => removeRecord(record)}>
             <TouchableOpacity style={styles.logoContainer} >
                 <Image 
-                    source={{ uri: 'https://cdn4.iconfinder.com/data/icons/motorcycle-6/32/oil-water-fuel-gasoline-drop-drops-512.png' }}
+                    source={icons.gasolineDrop}
                     resizeMode="contain"
                     style={styles.logoImage} 
                 />
