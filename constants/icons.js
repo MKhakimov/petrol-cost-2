@@ -8,16 +8,20 @@ import share from "../assets/icons/share.png";
 import location from "../assets/icons/location.png";
 import chevronLeft from '../assets/icons/chevron-left.png'
 import chevronRight from '../assets/icons/chevron-right.png'
+import fillingStation from '../assets/icons/filling-station.png'
+import gasolineDrop from '../assets/icons/gasoline-drop.png'
 
 export default {
-  heart,
-  menu,
-  search,
-  filter,
-  left,
-  heartOutline,
-  share,
-  location,
-  chevronLeft,
-  chevronRight
+    heart,
+    menu,
+    search,
+    filter,
+    left,
+    heartOutline,
+    share,
+    location,
+    chevronLeft,
+    chevronRight,
+    fillingStation,
+    gasolineDrop
 };
