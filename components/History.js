@@ -11,7 +11,8 @@ import RecordsContext from '../context/RecordsContext';
 import HistoryCard from './HistoryCard';
 import styles from '../styles/history.style';
 import { calculateCost } from '../utils';
-import { icons } from '../constants';
+import { images } from '../constants';
+
 
 const History = () => {
     const router = useRouter();
@@ -33,8 +34,8 @@ const History = () => {
                 </View>
                 <TouchableOpacity style={styles.headerBtnContainer} onPress={() => router.push(`/gas-station`)}>
                     <Image 
-                        source={icons.fillingStation}
-                        resizeMode="stretch"
+                        source={images.petrolStation}
+                        resizeMode="cover"
                         style={styles.headerBtn}
                     /> 
                 </TouchableOpacity>

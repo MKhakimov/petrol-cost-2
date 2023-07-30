@@ -4,7 +4,11 @@ import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
 import styles from '../styles/historycard.style';
 import RecordsContext from '../context/RecordsContext';
 import { storeRecords, getRecords, asyncAlert } from '../utils';
+<<<<<<< HEAD
+import { images } from '../constants';
+=======
 import { icons } from '../constants';
+>>>>>>> a2a4ed45b00b4f3d299300486fda13b79fe2b52d
 
 const HistoryCard = ({ record }) => {
     const date = new Date(+record.date);
@@ -27,7 +31,7 @@ const HistoryCard = ({ record }) => {
         <TouchableOpacity style={styles.container} onPress={() => {}} onLongPress={() => removeRecord(record)}>
             <TouchableOpacity style={styles.logoContainer} >
                 <Image 
-                    source={icons.gasolineDrop}
+                    source={images.drops}
                     resizeMode="contain"
                     style={styles.logoImage} 
                 />
