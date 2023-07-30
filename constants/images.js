@@ -1,5 +1,22 @@
 import profile from "../assets/images/avatar.jpg";
 
+import fuelStation from "../assets/images/fuel-station.png";
+import fuel from "../assets/images/fuel.png";
+import gasStation from "../assets/images/gas-station.png";
+import petrolStation from "../assets/images/petrol-station.png";
+import gasStation2 from "../assets/images/gas-station2.png";
+import petrol1 from "../assets/images/petrol1.png";
+import petrol2 from "../assets/images/petrol2.png";
+import drops from "../assets/images/drops.png";
+
 export default {
-  profile,
+    profile,
+    fuelStation,
+    fuel,
+    gasStation,
+    gasStation2,
+    petrol1,
+    petrol2,
+    drops,
+    petrolStation
 };

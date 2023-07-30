@@ -13,6 +13,7 @@ const styles = StyleSheet.create({
         marginTop: SIZES.small,
     },
     headerTitle: {
+        
         fontSize: SIZES.large,
         fontFamily: FONT.medium,
         color: COLORS.primary,
@@ -20,14 +21,14 @@ const styles = StyleSheet.create({
     headerBtnContainer: {
         width: 50,
         height: 50,
-        backgroundColor: COLORS.tertiary,
+        backgroundColor: COLORS.white,
         borderRadius: SIZES.small,
         justifyContent: "center",
         alignItems: "center",
     },
     headerBtn: {
-        width: "50%",
-        height: "50%"
+        width: "110%",
+        height: "110%"
     },
     cardsContainer: {
         marginTop: SIZES.medium,

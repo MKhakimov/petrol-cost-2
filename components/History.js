@@ -11,6 +11,7 @@ import RecordsContext from '../context/RecordsContext';
 import HistoryCard from './HistoryCard';
 import styles from '../styles/history.style';
 import { calculateCost } from '../utils';
+import { images } from '../constants';
 
 
 const History = () => {
@@ -33,8 +34,8 @@ const History = () => {
                 </View>
                 <TouchableOpacity style={styles.headerBtnContainer} onPress={() => router.push(`/gas-station`)}>
                     <Image 
-                        source={{ uri: 'https://e7.pngegg.com/pngimages/673/605/png-clipart-biofuel-gasoline-oil-refinery-petroleum-others-miscellaneous-fuel-pump-thumbnail.png' }}
-                        resizeMode="stretch"
+                        source={images.petrolStation}
+                        resizeMode="cover"
                         style={styles.headerBtn}
                     /> 
                 </TouchableOpacity>
