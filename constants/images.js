@@ -8,6 +8,8 @@ import gasStation2 from "../assets/images/gas-station2.png";
 import petrol1 from "../assets/images/petrol1.png";
 import petrol2 from "../assets/images/petrol2.png";
 import drops from "../assets/images/drops.png";
+import gasLevelF from "../assets/images/gas-level-f.png";
+import gasLevelE from "../assets/images/gas-level-e.png";
 
 export default {
     profile,
@@ -18,5 +20,7 @@ export default {
     petrol1,
     petrol2,
     drops,
-    petrolStation
+    petrolStation,
+    gasLevelF,
+    gasLevelE
 };

@@ -12,6 +12,8 @@ import RecordsContext from '../context/RecordsContext';
 import { storeRecords } from '../utils';
 import styles from '../styles/gas-station.style.';
 import { COLORS } from '../constants';
+import {Picker} from '@react-native-picker/picker';
+import { Checkbox } from '../components';
 
 const Home = () => {
     const router = useRouter();
@@ -26,6 +28,10 @@ const Home = () => {
     const [cost, setCost] = useState('');
     const [ai, setAi] = useState('');
     const [odometer, setOdometer] = useState('');
+    const [selectedAi, setSelectedAi] = useState("92");
+    
+    const [isFull, setIsFull] = useState(true);
+
 
     const [modalVisible, setModalVisible] = useState(false);
     const [consumption, setConsumption] = useState(0);
@@ -76,16 +82,47 @@ const Home = () => {
             </Modal>
 
             <View>
+
                 <Text style={styles.inputLabel}>Liters</Text>
+                <View style={ styles.inputGroup }>
+                    <TextInput
+                        style={[styles.input, {width: "35%", marginBottom: 0}]} 
+                        onChangeText={(value) => {
+                            setLiters(value);
+                        }}
+                        value={liters}
+                        keyboardType="numeric"
+                        autoFocus={true}
+                    />
+
+                    <Picker
+                        style={[styles.input, {width: "35%", marginBottom: 0}]}
+                        selectedValue={selectedAi}
+                        onValueChange={(itemValue, itemIndex) =>
+                            setSelectedAi(itemValue)
+                        }
+                    >
+                        <Picker.Item label="Ai 80" value="80" />
+                        <Picker.Item label="Ai 91" value="91" />
+                        <Picker.Item label="Ai 92" value="92" />
+                        <Picker.Item label="Ai 95" value="95" />
+                        <Picker.Item label="Ai 98" value="98" />
+                        <Picker.Item label="Ai 100" value="100" />
+                    </Picker>
+                    <Checkbox onChange={() => setIsFull(!isFull)} checked={isFull}/>
+                    
+                </View>
+
+                {/* <Text style={styles.inputLabel}>Ai</Text>
                 <TextInput
                     style={styles.input} 
                     onChangeText={(value) => {
-                        setLiters(value);
+                        setAi(value);
                     }}
-                    value={liters}
+                    value={ai}
                     keyboardType="numeric"
-                    autoFocus={true}
-                />
+                    ref={ref_input3}
+                /> */}
 
                 <Text style={styles.inputLabel}>Cost</Text>
                 <TextInput
@@ -96,17 +133,6 @@ const Home = () => {
                     value={cost}
                     keyboardType="numeric"
                     ref={ref_input2}
-                />
-
-                <Text style={styles.inputLabel}>Ai</Text>
-                <TextInput
-                    style={styles.input} 
-                    onChangeText={(value) => {
-                        setAi(value);
-                    }}
-                    value={ai}
-                    keyboardType="numeric"
-                    ref={ref_input3}
                 />
 
                 <Text style={styles.inputLabel}>Odometer</Text>
