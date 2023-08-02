@@ -12,7 +12,7 @@ import RecordsContext from '../context/RecordsContext';
 import { storeRecords } from '../utils';
 import styles from '../styles/gas-station.style.';
 import { COLORS } from '../constants';
-import {Picker} from '@react-native-picker/picker';
+import { Picker } from '@react-native-picker/picker';
 import { Checkbox } from '../components';
 
 const Home = () => {
@@ -95,20 +95,24 @@ const Home = () => {
                         autoFocus={true}
                     />
 
-                    <Picker
-                        style={[styles.input, {width: "35%", marginBottom: 0}]}
-                        selectedValue={selectedAi}
-                        onValueChange={(itemValue, itemIndex) =>
-                            setSelectedAi(itemValue)
-                        }
-                    >
-                        <Picker.Item label="Ai 80" value="80" />
-                        <Picker.Item label="Ai 91" value="91" />
-                        <Picker.Item label="Ai 92" value="92" />
-                        <Picker.Item label="Ai 95" value="95" />
-                        <Picker.Item label="Ai 98" value="98" />
-                        <Picker.Item label="Ai 100" value="100" />
-                    </Picker>
+                    <View style={styles.pickerWrapper}>
+                        <Picker
+                            style={styles.picker}
+                            selectedValue={selectedAi}
+                            onValueChange={(itemValue, itemIndex) =>
+                                setSelectedAi(itemValue)
+                            }
+                            // mode='dropdown'
+                            // prompt='Choice gasoline'
+                        >
+                            <Picker.Item label="Ai 80" value="80" />
+                            <Picker.Item label="Ai 91" value="91" />
+                            <Picker.Item label="Ai 92" value="92" />
+                            <Picker.Item label="Ai 95" value="95" />
+                            <Picker.Item label="Ai 98" value="98" />
+                            <Picker.Item label="Ai 100" value="100" />
+                        </Picker>
+                    </View>
                     <Checkbox onChange={() => setIsFull(!isFull)} checked={isFull}/>
                     
                 </View>

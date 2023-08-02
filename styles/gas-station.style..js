@@ -41,6 +41,25 @@ const styles = StyleSheet.create({
         height: 50,
         paddingHorizontal: SIZES.medium,
     },
+    picker: { 
+        marginBottom: 0,
+        fontFamily: FONT.regular,
+        fontSize: SIZES.medium,
+        backgroundColor: COLORS.white,
+        marginBottom: SIZES.large,
+        height: 50,
+        paddingHorizontal: SIZES.medium,
+    },
+    pickerWrapper: {        
+        width: "35%",
+        borderRadius: SIZES.medium,
+        overflow: "hidden",
+        height: 50,
+    },
+    pickerOption: {
+        fontFamily: FONT.regular,
+        fontSize: SIZES.medium,
+    }, 
     submitButton: {
         marginTop: SIZES.medium,
         width: 200,
