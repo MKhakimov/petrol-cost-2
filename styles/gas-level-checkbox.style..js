@@ -7,8 +7,6 @@ const styles = StyleSheet.create({
         width: 50,
         height: 50,
         backgroundColor: COLORS.white,
-        borderColor: COLORS.tertiary,
-        borderWidth: 1,
         borderRadius: SIZES.small,
         justifyContent: "center",
         alignItems: "center",
