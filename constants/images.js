@@ -13,6 +13,8 @@ import gasLevelF from "../assets/images/gas-level-f.png";
 import gasLevelE from "../assets/images/gas-level-e.png";
 import onButton from "../assets/images/on-button.png";
 import offButton from "../assets/images/off-button.png";
+import gasLevelFull from "../assets/images/gas-level-full.png";
+import gasLevelHalf from "../assets/images/gas-level-half.png";
 
 export default {
     profile,
@@ -28,5 +30,7 @@ export default {
     gasLevelE,
     gasLevel,
     onButton,
-    offButton
+    offButton,
+    gasLevelFull,
+    gasLevelHalf
 };

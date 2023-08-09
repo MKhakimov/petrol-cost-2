@@ -13,7 +13,7 @@ import { storeRecords } from '../utils';
 import styles from '../styles/gas-station.style.';
 import { COLORS } from '../constants';
 import { Picker } from '@react-native-picker/picker';
-import { Checkbox } from '../components';
+import { GasLevelCheckbox } from '../components';
 
 const Home = () => {
     const router = useRouter();
@@ -21,14 +21,14 @@ const Home = () => {
     const [records, setRecords, updateRecords] = useContext(RecordsContext);
 
     const ref_input2 = useRef();
-    const ref_input3 = useRef();
+    // const ref_input3 = useRef();
     const ref_input4 = useRef();
 
     const [liters, setLiters] = useState('');
     const [cost, setCost] = useState('');
-    const [ai, setAi] = useState('');
+    // const [ai, setAi] = useState('');
     const [odometer, setOdometer] = useState('');
-    const [selectedAi, setSelectedAi] = useState("92");
+    const [selectedAi, setAi] = useState("92");
     
     const [isFull, setIsFull] = useState(true);
 
@@ -37,17 +37,17 @@ const Home = () => {
     const [consumption, setConsumption] = useState(0);
 
     const onSubmit = async () => {
-        if (liters !== '' && cost !== '' && odometer !== '' && ai !== '') {
+        if (liters !== '' && cost !== '' && odometer !== '' && selectedAi !== '') {
             if (records && records.length > 0) {
                 const previousOdometer = +records[0].odometer;
                 const newConsumption = Math.round(((100*liters)/(+odometer-previousOdometer) + Number.EPSILON) * 100) / 100;
                 setConsumption(newConsumption);
-                const newRecords = [{ date: Date.now(), liters, cost, ai, odometer, consumption: newConsumption }, ...records ];
+                const newRecords = [{ date: Date.now(), liters, cost, selectedAi, odometer, consumption: newConsumption }, ...records ];
                 await storeRecords(newRecords);
                 updateRecords();
                 setModalVisible(!modalVisible);
             } else {
-                await storeRecords([{ date: Date.now(), liters, cost, ai, odometer, consumption: 0 }]);
+                await storeRecords([{ date: Date.now(), liters, cost, selectedAi, odometer, consumption: 0 }]);
                 updateRecords();
                 router.push('/');
             }
@@ -100,7 +100,7 @@ const Home = () => {
                             style={styles.picker}
                             selectedValue={selectedAi}
                             onValueChange={(itemValue, itemIndex) =>
-                                setSelectedAi(itemValue)
+                                setAi(itemValue)
                             }
                             // mode='dropdown'
                             // prompt='Choice gasoline'
@@ -113,7 +113,7 @@ const Home = () => {
                             <Picker.Item label="Ai 100" value="100" />
                         </Picker>
                     </View>
-                    <Checkbox onChange={() => setIsFull(!isFull)} checked={isFull}/>
+                    <GasLevelCheckbox onChange={() => setIsFull(!isFull)} checked={isFull}/>
                     
                 </View>
 
