@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { View, ScrollView, SafeAreaView } from 'react-native';
+import { View, ScrollView, SafeAreaView, TouchableOpacity } from 'react-native';
 import { Stack } from 'expo-router';
 
 import { COLORS, icons, images, SIZES } from '../constants';

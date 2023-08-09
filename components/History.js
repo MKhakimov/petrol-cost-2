@@ -3,7 +3,8 @@ import {
   Text,
   View,
   TouchableOpacity,
-  Image 
+  Image,
+  SafeAreaView
 } from 'react-native';
 import { useRouter } from 'expo-router';
 
@@ -11,8 +12,8 @@ import RecordsContext from '../context/RecordsContext';
 import HistoryCard from './HistoryCard';
 import styles from '../styles/history.style';
 import { calculateCost } from '../utils';
-import { images } from '../constants';
-
+// import { images } from '../constants';
+import GasStationButton from './GasStationButton';
 
 const History = () => {
     const router = useRouter();
@@ -25,22 +26,17 @@ const History = () => {
     }, [records]);
 
     return (
-        <View style={styles.container}>
+        <SafeAreaView style={styles.container}>
             <View style={styles.header}>
                 <View>
                     <Text style={styles.headerTitle}>
                         Last month spent {monthCost} sum
                     </Text>
                 </View>
-                <TouchableOpacity style={styles.headerBtnContainer} onPress={() => router.push(`/gas-station`)}>
-                    <Image 
-                        source={images.petrolStation}
-                        resizeMode="cover"
-                        style={styles.headerBtn}
-                    /> 
-                </TouchableOpacity>
             </View>
+            
             <View style={styles.cardsContainer}>
+            <GasStationButton onPush={() => router.push(`/gas-station`)}/>
                 {(
                     records?.map((record) => (
                         <HistoryCard 
@@ -50,7 +46,7 @@ const History = () => {
                     ))
                 )}
             </View>
-        </View>
+        </SafeAreaView>
     )
 }
 

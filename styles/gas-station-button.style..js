@@ -1,0 +1,30 @@
+import { StyleSheet } from "react-native";
+
+import { COLORS, FONT, SIZES } from "../constants";
+
+const styles = StyleSheet.create({
+    container: {
+        marginTop: SIZES.medium,
+        flexDirection: 'row',
+        // padding: 0,
+        // width: 200,
+        width: "100%",
+        height: 50,
+        backgroundColor: COLORS.tertiary,
+        borderRadius: SIZES.medium,
+        justifyContent: "center",
+        alignItems: "center",
+        // alignSelf: 'center'
+    },
+    image: {
+        width: "10%",
+        height: "70%"
+    },
+    buttonLabel: {
+        fontFamily: FONT.bold,
+        fontSize: SIZES.medium,
+        color: COLORS.white,
+    }
+});
+
+export default styles;
