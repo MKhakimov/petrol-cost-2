@@ -28,7 +28,7 @@ const Home = () => {
     const [cost, setCost] = useState('');
     // const [ai, setAi] = useState('');
     const [odometer, setOdometer] = useState('');
-    const [selectedAi, setAi] = useState("92");
+    const [ai, setAi] = useState("92");
     
     const [isFull, setIsFull] = useState(true);
 
@@ -37,17 +37,18 @@ const Home = () => {
     const [consumption, setConsumption] = useState(0);
 
     const onSubmit = async () => {
-        if (liters !== '' && cost !== '' && odometer !== '' && selectedAi !== '') {
+        if (liters !== '' && cost !== '' && odometer !== '' && ai !== '') {
             if (records && records.length > 0) {
                 const previousOdometer = +records[0].odometer;
                 const newConsumption = Math.round(((100*liters)/(+odometer-previousOdometer) + Number.EPSILON) * 100) / 100;
                 setConsumption(newConsumption);
-                const newRecords = [{ date: Date.now(), liters, cost, selectedAi, odometer, consumption: newConsumption }, ...records ];
+                const newRecords = [{ date: Date.now(), liters, cost, ai, odometer, consumption: newConsumption }, ...records ];
                 await storeRecords(newRecords);
                 updateRecords();
+                console.log(ai);
                 setModalVisible(!modalVisible);
             } else {
-                await storeRecords([{ date: Date.now(), liters, cost, selectedAi, odometer, consumption: 0 }]);
+                await storeRecords([{ date: Date.now(), liters, cost, ai, odometer, consumption: 0 }]);
                 updateRecords();
                 router.push('/');
             }
@@ -98,10 +99,8 @@ const Home = () => {
                     <View style={styles.pickerWrapper}>
                         <Picker
                             style={styles.picker}
-                            selectedValue={selectedAi}
-                            onValueChange={(itemValue, itemIndex) =>
-                                setAi(itemValue)
-                            }
+                            selectedValue={ai}
+                            onValueChange={setAi}
                             // mode='dropdown'
                             // prompt='Choice gasoline'
                         >
