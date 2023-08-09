@@ -62,7 +62,8 @@ const styles = StyleSheet.create({
     }, 
     submitButton: {
         marginTop: SIZES.medium,
-        width: 200,
+        // width: 200,
+        width: "100%",
         height: 50,
         backgroundColor: COLORS.tertiary,
         borderRadius: SIZES.medium,
