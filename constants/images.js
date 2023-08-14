@@ -15,6 +15,7 @@ import onButton from "../assets/images/on-button.png";
 import offButton from "../assets/images/off-button.png";
 import gasLevelFull from "../assets/images/gas-level-full.png";
 import gasLevelHalf from "../assets/images/gas-level-half.png";
+import oil from "../assets/images/oil.png";
 
 export default {
     profile,
@@ -32,5 +33,6 @@ export default {
     onButton,
     offButton,
     gasLevelFull,
-    gasLevelHalf
+    gasLevelHalf,
+    oil
 };

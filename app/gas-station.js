@@ -15,37 +15,57 @@ import { COLORS } from '../constants';
 import { Picker } from '@react-native-picker/picker';
 import { GasLevelCheckbox } from '../components';
 
+const calculateConsumption = (kmNow, kmPrev, liters) => {
+    return Math.round(((100*liters)/(+kmNow-kmPrev) + Number.EPSILON) * 100) / 100;
+}
+
+const handlePrevRecords = (records) => {
+    const [liters, lastFullOdometer] = records.reduce((acc, {isFull, odometer, liters}) => {
+        if (acc[1] != 0)  return acc;
+        if (isFull) {
+            acc[1] = +odometer;
+            return acc;
+        };
+        acc[0] += +liters;
+        return acc;
+    }, [0, 0])
+
+    return {litersSinceLastFullFill: liters, lastFullFillOdometer: lastFullOdometer}
+}
+
 const Home = () => {
     const router = useRouter();
     
-    const [records, setRecords, updateRecords] = useContext(RecordsContext);
-
+    const [records, _, updateRecords] = useContext(RecordsContext);
     const ref_input2 = useRef();
-    // const ref_input3 = useRef();
     const ref_input4 = useRef();
-
-    const [liters, setLiters] = useState('');
-    const [cost, setCost] = useState('');
-    // const [ai, setAi] = useState('');
-    const [odometer, setOdometer] = useState('');
-    const [ai, setAi] = useState("92");
-    
-    const [isFull, setIsFull] = useState(true);
-
 
     const [modalVisible, setModalVisible] = useState(false);
     const [consumption, setConsumption] = useState(0);
+    const [liters, setLiters] = useState('');
+    const [cost, setCost] = useState('');
+    const [odometer, setOdometer] = useState('');
+    const [ai, setAi] = useState("92");  
+    const [isFull, setIsFull] = useState(true);
 
     const onSubmit = async () => {
         if (liters !== '' && cost !== '' && odometer !== '' && ai !== '') {
             if (records && records.length > 0) {
-                const previousOdometer = +records[0].odometer;
-                const newConsumption = Math.round(((100*liters)/(+odometer-previousOdometer) + Number.EPSILON) * 100) / 100;
-                setConsumption(newConsumption);
-                const newRecords = [{ date: Date.now(), liters, cost, ai, odometer, consumption: newConsumption }, ...records ];
+                const {litersSinceLastFullFill, lastFullFillOdometer} = handlePrevRecords(records);
+                const consumption = lastFullFillOdometer 
+                    ? calculateConsumption(+odometer, lastFullFillOdometer, litersSinceLastFullFill + +liters) 
+                    : 0;
+                setConsumption(consumption);
+                const newRecords = [{ 
+                    date: Date.now(), 
+                    liters,
+                    cost,
+                    ai,
+                    odometer,
+                    consumption,
+                    isFull }, ...records ];
                 await storeRecords(newRecords);
                 updateRecords();
-                console.log(ai);
                 setModalVisible(!modalVisible);
             } else {
                 await storeRecords([{ date: Date.now(), liters, cost, ai, odometer, consumption: 0 }]);
@@ -115,17 +135,6 @@ const Home = () => {
                     <GasLevelCheckbox onChange={() => setIsFull(!isFull)} checked={isFull}/>
                     
                 </View>
-
-                {/* <Text style={styles.inputLabel}>Ai</Text>
-                <TextInput
-                    style={styles.input} 
-                    onChangeText={(value) => {
-                        setAi(value);
-                    }}
-                    value={ai}
-                    keyboardType="numeric"
-                    ref={ref_input3}
-                /> */}
 
                 <Text style={styles.inputLabel}>Cost</Text>
                 <TextInput

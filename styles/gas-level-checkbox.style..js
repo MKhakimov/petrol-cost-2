@@ -27,7 +27,7 @@ const styles = StyleSheet.create({
         fontFamily: FONT.bold,
         color: COLORS.primary,
         top: 35,
-        right: 10
+        right: 12
     }
 });
 

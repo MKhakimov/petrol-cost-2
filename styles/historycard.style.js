@@ -25,16 +25,16 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   logoImage: {
-    width: "70%",
-    height: "70%",
+    width: "55%",
+    height: "55%",
   },
   logoAi: {
     position: 'absolute',
     fontSize: SIZES.small,
     fontFamily: "DMRegular",
     color: COLORS.primary,
-    top: 30,
-    right: 8
+    top: 32,
+    right: 12
   },
   textContainer: {
     flex: 1,

@@ -27,20 +27,18 @@ const HistoryCard = ({ record }) => {
         <TouchableOpacity style={styles.container} onPress={() => {}} onLongPress={() => removeRecord(record)}>
             <TouchableOpacity style={styles.logoContainer} >
                 <Image 
-                    source={images.drops}
+                    source={record.isFull ? images.gasLevelFull : images.gasLevelHalf}
                     resizeMode="contain"
                     style={styles.logoImage} 
                 />
-                <Text style={styles.logoAi}>{record.ai}</Text>
+                <Text style={styles.logoAi}>ai{record.ai}</Text>
             </TouchableOpacity>
 
             <View style={styles.textContainer}>
-                <Text style={styles.header} numberOfLines={1}>
-                    {date.toDateString()}
-                </Text>
+                <Text style={styles.header} numberOfLines={1}>{date.toDateString()}</Text>
                 <Text style={styles.text}>{record.liters} liters - {record.cost} sum</Text>
                 <Text style={styles.text}>Odometer: {record.odometer}km</Text>
-                <View style={styles.consumption}>
+                <View style={[styles.consumption, !record.consumption && {display: 'none'}]}>
                     <Text style={styles.text}>Сonsumption: {record.consumption}</Text>
                     <Text style={[styles.text, styles.consumptionLabel]}>l/100km</Text>
                 </View>
