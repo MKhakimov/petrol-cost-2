@@ -1,12 +1,8 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
+import { View, Text } from 'react-native';
 
-// import styles from '../styles/historycard.style';
 import styles from '../styles/historycard-month.style';
 import { useEffect } from 'react';
-// import RecordsContext from '../context/RecordsContext';
-// import { storeRecords, getRecords, asyncAlert } from '../utils';
-// import { images } from '../constants';
 
 const HistoryCardMonth = (record) => {
     if (!record.liters) return;
@@ -23,7 +19,7 @@ const HistoryCardMonth = (record) => {
     return (
         <View style={styles.container}>
             <View style={styles.textContainer}>
-                <Text style={styles.header} numberOfLines={1}>{record.month}</Text>
+                <Text style={styles.header} numberOfLines={1}>{record.title}</Text>
                 <Text style={styles.text}>{record.liters || 0} liters</Text>
                 <Text style={styles.text}>Cost {record.cost || 0} sum</Text>
                 <Text style={styles.text}>Avg liter price: {record.literPrice}</Text>

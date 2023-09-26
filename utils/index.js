@@ -1,5 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import backupData from '../backupData';
+// import backupData from '../backupData';
 import * as FileSystem from 'expo-file-system';
 import * as DocumentPicker from 'expo-document-picker';
 import * as ImagePicker from 'expo-image-picker';
@@ -11,12 +11,12 @@ const deductMSDays = (date, days) =>  {
     return date - ms
 }
 
-const getBackupData = async () => {
-    await AsyncStorage.setItem('@refueling', JSON.stringify(backupData)); 
-    jsonValue = await AsyncStorage.getItem('@refueling');
-    alert('backup data restored')
-}
-
+// const getBackupData = async () => {
+//     await AsyncStorage.setItem('@refueling', JSON.stringify(backupData)); 
+//     jsonValue = await AsyncStorage.getItem('@refueling');
+//     alert('backup data restored')
+// }
+// getBackupData();
 const getRecords = async () => {
     try {
         let jsonValue = await AsyncStorage.getItem('@refueling');
