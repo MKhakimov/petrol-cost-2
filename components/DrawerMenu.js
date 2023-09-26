@@ -2,10 +2,13 @@ import { useState, useContext } from 'react';
 import { View, Modal, Text, TouchableOpacity, Alert } from 'react-native';
 import styles from '../styles/menu-drawer.styles';
 import RecordsContext from '../context/RecordsContext';
+import { useRouter } from 'expo-router';
 
 import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument, storeAvatarUri, pickImage } from '../utils';
 
 const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
+    const router = useRouter();
+
     const [records, updateRecords] = useContext(RecordsContext);
     const [selectedImportFile, setSelectedImportFile] = useState('');
     
@@ -54,6 +57,10 @@ const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
                 </TouchableOpacity>
                 
                 <Text style={styles.title}>Menu</Text>
+
+                <TouchableOpacity onPress={() => {router.push(`/month-history`); closeModal();}}>
+                    <Text style={styles.menuItemLabel}>History by month</Text>
+                </TouchableOpacity>
 
                 <TouchableOpacity onPress={pickAvatar}>
                     <Text style={styles.menuItemLabel}>Pick avatar</Text>
