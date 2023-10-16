@@ -52,7 +52,7 @@ const Home = () => {
         if (liters !== '' && cost !== '' && odometer !== '' && ai !== '') {
             if (records && records.length > 0) {
                 const {litersSinceLastFullFill, lastFullFillOdometer} = handlePrevRecords(records);
-                const consumption = lastFullFillOdometer 
+                const consumption = isFull 
                     ? calculateConsumption(+odometer, lastFullFillOdometer, litersSinceLastFullFill + +liters) 
                     : 0;
                 setConsumption(consumption);
@@ -66,7 +66,7 @@ const Home = () => {
                     isFull }, ...records ];
                 await storeRecords(newRecords);
                 updateRecords();
-                setModalVisible(!modalVisible);
+                isFull ? setModalVisible(!modalVisible) : router.push('/');
             } else {
                 await storeRecords([{ date: Date.now(), liters, cost, ai, odometer, consumption: 0 }]);
                 updateRecords();
@@ -91,7 +91,7 @@ const Home = () => {
             >
                 <View style={styles.modalView}>
                     <Text style={styles.modalTitleText}>Fuel consumption:</Text>
-                    <Text style={styles.modalTextConsumption}>{consumption}</Text>
+                    <Text style={styles.modalTextConsumption}>{consumption || 'Next time'}</Text>
                     <Text style={styles.modalText}>l/100km</Text>
                     <TouchableOpacity
                         style={styles.submitButton}

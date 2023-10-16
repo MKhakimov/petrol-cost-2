@@ -1,5 +1,32 @@
 const backupData = [
     {
+        "date": 1697473909491,
+        "liters": "36",
+        "cost": "450000",
+        "ai": "92",
+        "odometer": "61436",
+        "consumption": 10.31,
+        "isFull": true
+    },
+    {
+        "date": 1697473885563,
+        "liters": "20",
+        "cost": "250000",
+        "ai": "92",
+        "odometer": "61162",
+        "consumption": 0,
+        "isFull": false
+    },
+    {
+        "date": 1696171871084,
+        "liters": "40.75",
+        "cost": "489000",
+        "ai": "92",
+        "odometer": "60893",
+        "consumption": 9.1,
+        "isFull": true
+    },
+    {
         "date": 1695535964360,
         "liters": "35.890",
         "cost": "419913",

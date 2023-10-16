@@ -34,7 +34,7 @@ const MonthHistory = () => {
                 acc[key].liters += +rec.liters;
                 acc[key].cost += +rec.cost;
                 acc[key].literPrice = Math.round((+rec.cost)/(+rec.liters));
-                acc[key].consumptions.push(rec.consumption);
+                rec.consumption && acc[key].consumptions.push(rec.consumption);
                 return acc;
             }, {})
         )

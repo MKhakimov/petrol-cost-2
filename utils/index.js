@@ -14,9 +14,10 @@ const deductMSDays = (date, days) =>  {
 // const getBackupData = async () => {
 //     await AsyncStorage.setItem('@refueling', JSON.stringify(backupData)); 
 //     jsonValue = await AsyncStorage.getItem('@refueling');
-//     alert('backup data restored')
+//     // alert('backup data restored')
 // }
 // getBackupData();
+
 const getRecords = async () => {
     try {
         let jsonValue = await AsyncStorage.getItem('@refueling');
