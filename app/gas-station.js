@@ -4,9 +4,9 @@ import {
     View,
     Modal,
     TextInput,
-    TouchableOpacity
+    TouchableOpacity,
 } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, Stack } from 'expo-router';
 
 import RecordsContext from '../context/RecordsContext';
 import { storeRecords } from '../utils';
@@ -81,6 +81,14 @@ const Home = () => {
 
     return (
         <View style={[styles.container, modalVisible && {backgroundColor: COLORS.gray2}]}>
+            <Stack.Screen
+                options={{
+                    headerStyle: { backgroundColor: COLORS.lightWhite },
+                    headerShadowVisible: true,
+                    headerTitle: "Gas station",
+                    headerTitleAlign: "center"
+                }}
+            />
             <Modal
                 animationType="slide"
                 transparent={true}

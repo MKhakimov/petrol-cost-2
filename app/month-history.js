@@ -4,11 +4,12 @@ import {
   SafeAreaView,
   ScrollView
 } from 'react-native';
+import { Stack } from 'expo-router';
 
 import { SIZES } from '../constants';
 import RecordsContext from '../context/RecordsContext';
 import HistoryCardMonth from '../components/HistoryCardMonth';
-import styles from '../styles/history.style';
+import styles from '../styles/month-history.styles';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -42,8 +43,15 @@ const MonthHistory = () => {
 
     return (
         <ScrollView showsVerticalScrollIndicator={true}>
-            <View style={{ flex: 1, padding: SIZES.medium }}>
-                <SafeAreaView style={styles.container}>
+            <Stack.Screen
+                options={{
+                    headerShadowVisible: true,
+                    headerTitle: "History by months",
+                    headerTitleAlign: "center"
+                }}
+            />
+            <View style={{ padding: SIZES.medium }}>
+                <SafeAreaView>
                     <View style={styles.cardsContainer}>
                         {(
                             Object.entries(monthRecs).map(([key, record]) => (

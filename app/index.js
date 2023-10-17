@@ -23,7 +23,7 @@ const Home = () => {
             <Stack.Screen
                 options={{
                     headerStyle: { backgroundColor: COLORS.lightWhite },
-                    headerShadowVisible: false,
+                    headerShadowVisible: true,
                     headerLeft: () => (
                         <ScreenHeaderBtn handlePress={() => {setModalVisible(true)}} iconUrl={icons.menu} dimension="60%"/>
                     ),

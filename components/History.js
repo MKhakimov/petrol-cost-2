@@ -2,8 +2,6 @@ import React, { useState, useEffect, useContext } from 'react';
 import {
   Text,
   View,
-  TouchableOpacity,
-  Image,
   SafeAreaView
 } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -12,7 +10,6 @@ import RecordsContext from '../context/RecordsContext';
 import HistoryCard from './HistoryCard';
 import styles from '../styles/history.style';
 import { calculateCost } from '../utils';
-// import { images } from '../constants';
 import GasStationButton from './GasStationButton';
 
 const History = () => {
