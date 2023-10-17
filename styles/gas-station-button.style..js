@@ -4,14 +4,14 @@ import { COLORS, FONT, SIZES } from "../constants";
 
 const styles = StyleSheet.create({
     container: {
-        marginTop: SIZES.medium,
+        // marginTop: SIZES.medium,
         flexDirection: 'row',
         // padding: 0,
         // width: 200,
         width: "100%",
-        height: 50,
+        height: 60,
         backgroundColor: COLORS.tertiary,
-        borderRadius: SIZES.medium,
+        // borderRadius: SIZES.medium,
         justifyContent: "center",
         alignItems: "center",
         // alignSelf: 'center'
@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     },
     buttonLabel: {
         fontFamily: FONT.bold,
-        fontSize: SIZES.medium,
+        fontSize: SIZES.lar,
         color: COLORS.white,
     }
 });

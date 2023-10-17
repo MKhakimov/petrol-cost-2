@@ -1,5 +1,5 @@
 import { TouchableOpacity, Text, Image } from 'react-native';
-import { images, COLORS, SIZES, FONT } from '../constants';
+import { images } from '../constants';
 import styles from '../styles/gas-station-button.style.';
 
 

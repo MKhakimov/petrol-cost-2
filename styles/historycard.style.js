@@ -16,7 +16,6 @@ const styles = StyleSheet.create({
     shadowColor: COLORS.secondary,
   },
   logoContainer: {
-    // position: 'relative',
     width: 50,
     height: 50,
     backgroundColor: COLORS.white,
@@ -42,27 +41,20 @@ const styles = StyleSheet.create({
   },
   header: {
     fontSize: SIZES.medium,
-    fontFamily: "DMBold",
+    fontFamily: "DMRegular",
     color: COLORS.primary,
   },
   text: {
     fontSize: SIZES.small + 3,
-    // fontSize: SIZES.medium,
     fontFamily: "DMRegular",
     color: COLORS.gray,
     marginTop: 3,
-    // textTransform: "capitalize",
   },
   consumption: {
     flexDirection: 'row',
   },
   consumptionLabel: {
     fontSize: SIZES.small-4,
-    // // fontSize: SIZES.medium,
-    // fontFamily: "DMRegular",
-    // color: COLORS.gray,
-    // marginTop: 3,
-    // textTransform: "capitalize",
   },
 });
 

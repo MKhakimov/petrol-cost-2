@@ -1,12 +1,24 @@
-import { useEffect, useState } from 'react';
-import { View, ScrollView, SafeAreaView, TouchableOpacity } from 'react-native';
-import { Stack } from 'expo-router';
-
+import { useEffect, useState, useContext } from 'react';
+import { View, ScrollView, SafeAreaView, Text } from 'react-native';
+import { useRouter, Stack } from 'expo-router';
 import { COLORS, icons, images, SIZES } from '../constants';
-import { ScreenHeaderBtn, History, DrawerMenu } from '../components';
+import { ScreenHeaderBtn, History, DrawerMenu, GasStationButton } from '../components';
 import { getAvatarUri } from '../utils';
+import styles from '../styles/home-screen.styles';
+import { calculateCost } from '../utils';
+import RecordsContext from '../context/RecordsContext';
 
 const Home = () => {
+    const router = useRouter();
+    const [monthCost, setMonthCost] = useState(0);
+    const [records] = useContext(RecordsContext);
+    useEffect(() => {
+        records 
+        ? setMonthCost(calculateCost(records))
+        : setMonthCost(0)
+    }, [records]);
+
+
     const [modalVisible, setModalVisible] = useState(false);
     const [avatar, setAvatar] = useState(images.profile);
     const updateAvatar = async () => {
@@ -19,11 +31,11 @@ const Home = () => {
 
 
     return (
-        <SafeAreaView style={{ flex: 1, backgroundColor: COLORS.lightWhite }}>
+        <SafeAreaView style={styles.container}>
             <Stack.Screen
                 options={{
                     headerStyle: { backgroundColor: COLORS.lightWhite },
-                    headerShadowVisible: true,
+                    headerShadowVisible: false,
                     headerLeft: () => (
                         <ScreenHeaderBtn handlePress={() => {setModalVisible(true)}} iconUrl={icons.menu} dimension="60%"/>
                     ),
@@ -35,11 +47,20 @@ const Home = () => {
                 }}
             />
             <DrawerMenu visiabele={modalVisible} closeModal={() => setModalVisible(false)} updateAvatar={updateAvatar}/>
+            
+            <View style={styles.header}>
+                <View>
+                    <Text style={styles.headerTitle}>
+                        Last month spent {monthCost} sum
+                    </Text>
+                </View>
+            </View>
             <ScrollView showsVerticalScrollIndicator={true}>
                 <View style={{ flex: 1, padding: SIZES.medium }}>
                     <History/>
                 </View>
             </ScrollView>
+            <GasStationButton onPush={() => router.push(`/gas-station`)}/>
         </SafeAreaView>
     )
 }
