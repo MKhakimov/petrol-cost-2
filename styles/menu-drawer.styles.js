@@ -9,11 +9,14 @@ const styles = StyleSheet.create({
         height: '100%',
         width: '80%',
         backgroundColor: COLORS.lightWhite,
-        padding: SIZES.xLarge,
+        // padding: SIZES.xLarge,
+        paddingLeft: SIZES.xLarge,
+        paddingTop: SIZES.xLarge,
         // alignItems: "center",
         // justifyContent: 'space-between',
         // paddingVertical: 70,
-        elevation: 20
+        elevation: 20,
+        zIndex: 0
     },
     title: {
         fontFamily: FONT.bold,
@@ -42,6 +45,7 @@ const styles = StyleSheet.create({
         borderRadius: SIZES.small / 1.25,
         justifyContent: "center",
         alignItems: "center",
+        zIndex: 10
     },
     closeButtonText: {
         fontFamily: FONT.bold,
