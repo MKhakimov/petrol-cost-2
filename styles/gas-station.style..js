@@ -71,6 +71,17 @@ const styles = StyleSheet.create({
         alignItems: "center",
         alignSelf: 'center'
     },
+    deleteButton: {
+        marginTop: SIZES.medium,
+        // width: 200,
+        width: "100%",
+        height: 50,
+        backgroundColor: COLORS.waring,
+        borderRadius: SIZES.medium,
+        justifyContent: "center",
+        alignItems: "center",
+        alignSelf: 'center'
+    },
     submitButtonText: {
         fontFamily: FONT.bold,
         fontSize: SIZES.medium,

@@ -1,30 +1,31 @@
-import { useContext } from 'react';
+// import { useContext } from 'react';
 import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
 
 import styles from '../styles/historycard.style';
 import RecordsContext from '../context/RecordsContext';
 import { storeRecords, getRecords, asyncAlert } from '../utils';
 import { images } from '../constants';
+import { useRouter, Stack } from 'expo-router';
 
 const HistoryCard = ({ record }) => {
     const date = new Date(+record.date);
-    const [records, setRecords] = useContext(RecordsContext);
-
-    const removeRecord = async (record) => {
-        const res = await asyncAlert();
-        if (!res) return;
-        const newRecords = [...records];
-        newRecords.splice(records.indexOf(record), 1);
-        (async function () {
-            await storeRecords(newRecords);
-            const freshRecords = await getRecords();
-            setRecords(freshRecords);
-            Alert.alert(`Record ${date.toDateString()} removed`, '', [{text: 'OK'}]);
-        })();
-    }
+    // const [records, setRecords] = useContext(RecordsContext);
+    const router = useRouter();
+    // const removeRecord = async (record) => {
+    //     const res = await asyncAlert();
+    //     if (!res) return;
+    //     const newRecords = [...records];
+    //     newRecords.splice(records.indexOf(record), 1);
+    //     (async function () {
+    //         await storeRecords(newRecords);
+    //         const freshRecords = await getRecords();
+    //         setRecords(freshRecords);
+    //         Alert.alert(`Record ${date.toDateString()} removed`, '', [{text: 'OK'}]);
+    //     })();
+    // }
 
     return (
-        <TouchableOpacity style={styles.container} onPress={() => {}} onLongPress={() => removeRecord(record)}>
+        <TouchableOpacity style={styles.container} onPress={() => {}} onLongPress={() => router.push(`./${record.date}`)}>
             <TouchableOpacity style={styles.logoContainer} >
                 <Image 
                     source={record.isFull ? images.gasLevelFull : images.gasLevelHalf}
