@@ -1,14 +1,24 @@
-# Expo Router Example
+# PetrolCost 2
 
-Use [`expo-router`](https://expo.github.io/router) to build native navigation using files in the `app/` directory.
+Android app for tracking fuel refills: cost, liters and consumption (l/100 km).
 
-## 🚀 How to use
+[Русская версия](README.ru.md)
+
+## Features
+
+- Log refills (full or partial tank)
+- Consumption calculated on full refills
+- History and monthly summary
+- Backup to file and restore
+
+Data is stored on the device only.
+
+## Run
 
 ```sh
-npx create-expo-app -e with-router
+npm install
+npm start       # Expo dev server
+npm run build   # Android APK via EAS
 ```
 
-## 📝 Notes
-
-- [Expo Router: Docs](https://expo.github.io/router)
-- [Expo Router: Repo](https://github.com/expo/router)
+Stack: Expo SDK 48, React Native 0.71, expo-router.
