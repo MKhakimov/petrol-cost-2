@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
     buttonLabel: {
         fontFamily: FONT.bold,
         fontSize: SIZES.lar,
-        color: COLORS.white,
+        color: COLORS.onAccent,
     }
 });
 

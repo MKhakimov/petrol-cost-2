@@ -93,6 +93,7 @@ const EditRecord = () => {
                     <View style={styles.pickerWrapper}>
                         <Picker
                             style={styles.picker}
+                            dropdownIconColor={COLORS.primary}
                             selectedValue={record?.ai}
                             onValueChange={(value) => setRecord({...record, ai: value})}
                             // mode='dropdown'

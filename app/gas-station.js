@@ -99,6 +99,7 @@ const Home = () => {
                     <View style={styles.pickerWrapper}>
                         <Picker
                             style={styles.picker}
+                            dropdownIconColor={COLORS.primary}
                             selectedValue={ai}
                             onValueChange={setAi}
                             // mode='dropdown'

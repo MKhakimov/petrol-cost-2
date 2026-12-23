@@ -35,6 +35,7 @@ const styles = StyleSheet.create({
     input: {
         fontFamily: FONT.regular,
         fontSize: SIZES.medium,
+        color: COLORS.primary,
         backgroundColor: COLORS.white,
         borderRadius: SIZES.medium,
         marginBottom: SIZES.large,
@@ -45,6 +46,7 @@ const styles = StyleSheet.create({
         marginBottom: 0,
         fontFamily: FONT.regular,
         fontSize: SIZES.medium,
+        color: COLORS.primary,
         backgroundColor: COLORS.white,
         marginBottom: SIZES.large,
         height: 50,
@@ -85,7 +87,7 @@ const styles = StyleSheet.create({
     submitButtonText: {
         fontFamily: FONT.bold,
         fontSize: SIZES.medium,
-        color: COLORS.white,
+        color: COLORS.onAccent,
     },
     
     modalView: {

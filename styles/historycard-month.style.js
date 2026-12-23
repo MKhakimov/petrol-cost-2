@@ -12,7 +12,7 @@ const styles = StyleSheet.create({
     padding: SIZES.medium,
     marginHorizontal: 15,
     borderRadius: SIZES.small,
-    backgroundColor: COLORS.lightWhite,
+    backgroundColor: COLORS.card,
     ...SHADOWS.medium,
     shadowColor: COLORS.secondary,
   },

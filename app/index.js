@@ -1,7 +1,7 @@
 import { useEffect, useState, useContext } from 'react';
 import { View, ScrollView, SafeAreaView, Text } from 'react-native';
 import { useRouter, Stack } from 'expo-router';
-import { COLORS, icons, images, SIZES } from '../constants';
+import { COLORS, COLOR_SCHEME, icons, images, SIZES } from '../constants';
 import { ScreenHeaderBtn, History, DrawerMenu, GasStationButton } from '../components';
 import { getAvatarUri } from '../utils';
 import styles from '../styles/home-screen.styles';
@@ -37,7 +37,7 @@ const Home = () => {
                     headerStyle: { backgroundColor: COLORS.lightWhite },
                     headerShadowVisible: false,
                     headerLeft: () => (
-                        <ScreenHeaderBtn handlePress={() => {setModalVisible(true)}} iconUrl={icons.menu} dimension="60%"/>
+                        <ScreenHeaderBtn handlePress={() => {setModalVisible(true)}} iconUrl={icons.menu} dimension="60%" tintColor={COLOR_SCHEME === 'dark' ? COLORS.primary : undefined}/>
                     ),
                     headerRight: () => (
                         <ScreenHeaderBtn iconUrl={avatar} dimension="100%"/>

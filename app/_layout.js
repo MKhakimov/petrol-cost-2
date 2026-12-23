@@ -1,12 +1,16 @@
 import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import RecordsContext from '../context/RecordsContext'
 import { getRecords } from '../utils';
+import { COLORS, COLOR_SCHEME } from '../constants';
 
 
 SplashScreen.preventAutoHideAsync();
+
+const isDark = COLOR_SCHEME === 'dark';
 
 const Layout = () => {
     const [records, setRecords] = useState(null);
@@ -31,7 +35,15 @@ const Layout = () => {
 
     return (
         <RecordsContext.Provider value={[records, setRecords, updateRecords]}>
-            <Stack onLayout={onLayoutRootView} />
+            {isDark && <StatusBar style="light" backgroundColor={COLORS.lightWhite} />}
+            <Stack
+                onLayout={onLayoutRootView}
+                screenOptions={isDark ? {
+                    headerStyle: { backgroundColor: COLORS.lightWhite },
+                    headerTintColor: COLORS.primary,
+                    contentStyle: { backgroundColor: COLORS.lightWhite },
+                } : undefined}
+            />
         </RecordsContext.Provider>
     );
 }

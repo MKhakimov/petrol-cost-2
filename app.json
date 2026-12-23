@@ -16,6 +16,7 @@
         },
         "name": "PetrolCost2",
         "icon": "./assets/appIcon.png",
+        "userInterfaceStyle": "automatic",
         "slug": "PetrolCost2",
         "extra": {
             "eas": {
