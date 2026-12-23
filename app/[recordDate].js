@@ -10,13 +10,16 @@ import {
 import { useRouter, Stack } from 'expo-router';
 
 import RecordsContext from '../context/RecordsContext';
-import styles from '../styles/gas-station.style.';
-import { COLORS, FUEL_TYPES } from '../constants';
+import makeStyles from '../styles/gas-station.style.';
+import { useStyles, useTheme } from '../context/ThemeContext';
+import { FUEL_TYPES } from '../constants';
 import { Picker } from '@react-native-picker/picker';
 import { GasLevelCheckbox } from '../components';
 import { storeRecords, getRecords, asyncAlert, recalculateConsumption, validateOdometer, validateLiters, onlyDigits, onlyDecimal } from '../utils';
 
 const EditRecord = () => {
+    const styles = useStyles(makeStyles);
+    const { COLORS } = useTheme();
     const router = useRouter();
     const { recordDate } = useLocalSearchParams();
     const date = new Date(+recordDate);

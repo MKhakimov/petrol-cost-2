@@ -1,10 +1,12 @@
 import { TouchableOpacity, StyleSheet, Text, View } from 'react-native';
 import { Image } from 'react-native';
-import { images, COLORS, SIZES, FONT } from '../constants';
-import styles from '../styles/gas-level-checkbox.style.';
+import { images, SIZES, FONT } from '../constants';
+import makeStyles from '../styles/gas-level-checkbox.style.';
+import { useStyles } from '../context/ThemeContext';
 
 
 const GasLevelCheckbox = ({onChange, checked}) => {   
+    const styles = useStyles(makeStyles);
     const imageSource = checked ? images.gasLevelFull : images.gasLevelHalf;
 
     return (

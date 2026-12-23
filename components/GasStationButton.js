@@ -1,9 +1,11 @@
 import { TouchableOpacity, Text, Image } from 'react-native';
 import { images } from '../constants';
-import styles from '../styles/gas-station-button.style.';
+import makeStyles from '../styles/gas-station-button.style.';
+import { useStyles } from '../context/ThemeContext';
 
 
 const GasStationButton = ({onPush}) => {   
+    const styles = useStyles(makeStyles);
     return (
         <TouchableOpacity style={styles.container} onPress={onPush}>
             <Image 

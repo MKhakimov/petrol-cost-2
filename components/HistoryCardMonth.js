@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { View, Text } from 'react-native';
 
-import styles from '../styles/historycard-month.style';
+import makeStyles from '../styles/historycard-month.style';
+import { useStyles } from '../context/ThemeContext';
 import { useEffect } from 'react';
 
 const HistoryCardMonth = (record) => {
+    const styles = useStyles(makeStyles);
     const [consumption, setConsumption] = useState(0);
     useEffect(() => {
         if (!record.consumptions?.length) return;

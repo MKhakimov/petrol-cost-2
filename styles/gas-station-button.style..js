@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
 
-import { COLORS, FONT, SIZES } from "../constants";
+import { FONT, SIZES } from "../constants";
 
-const styles = StyleSheet.create({
+const makeStyles = (COLORS) => StyleSheet.create({
     container: {
         // marginTop: SIZES.medium,
         flexDirection: 'row',
@@ -27,4 +27,4 @@ const styles = StyleSheet.create({
     }
 });
 
-export default styles;
+export default makeStyles;

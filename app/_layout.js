@@ -5,12 +5,27 @@ import { useFonts } from 'expo-font';
 import * as SplashScreen from 'expo-splash-screen';
 import RecordsContext from '../context/RecordsContext'
 import { getRecords } from '../utils';
-import { COLORS, COLOR_SCHEME } from '../constants';
+import { ThemeProvider, useTheme } from '../context/ThemeContext';
 
 
 SplashScreen.preventAutoHideAsync();
 
-const isDark = COLOR_SCHEME === 'dark';
+const ThemedStack = ({ onLayout }) => {
+    const { COLORS, isDark } = useTheme();
+    return (
+        <>
+            <StatusBar style={isDark ? 'light' : 'dark'} backgroundColor={COLORS.lightWhite} />
+            <Stack
+                onLayout={onLayout}
+                screenOptions={isDark ? {
+                    headerStyle: { backgroundColor: COLORS.lightWhite },
+                    headerTintColor: COLORS.primary,
+                    contentStyle: { backgroundColor: COLORS.lightWhite },
+                } : undefined}
+            />
+        </>
+    );
+}
 
 const Layout = () => {
     const [records, setRecords] = useState(null);
@@ -34,17 +49,11 @@ const Layout = () => {
     if (!fontsLoaded) return null;
 
     return (
-        <RecordsContext.Provider value={[records, setRecords, updateRecords]}>
-            {isDark && <StatusBar style="light" backgroundColor={COLORS.lightWhite} />}
-            <Stack
-                onLayout={onLayoutRootView}
-                screenOptions={isDark ? {
-                    headerStyle: { backgroundColor: COLORS.lightWhite },
-                    headerTintColor: COLORS.primary,
-                    contentStyle: { backgroundColor: COLORS.lightWhite },
-                } : undefined}
-            />
-        </RecordsContext.Provider>
+        <ThemeProvider>
+            <RecordsContext.Provider value={[records, setRecords, updateRecords]}>
+                <ThemedStack onLayout={onLayoutRootView} />
+            </RecordsContext.Provider>
+        </ThemeProvider>
     );
 }
 

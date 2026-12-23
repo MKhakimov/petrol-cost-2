@@ -171,6 +171,22 @@ const storeAvatarUri = async (uri) => {
     }
 }
 
+const getThemeMode = async () => {
+    try {
+        return await AsyncStorage.getItem('@PCTheme');
+    } catch(e) {
+        return null;
+    }
+}
+
+const storeThemeMode = async (mode) => {
+    try {
+        await AsyncStorage.setItem('@PCTheme', mode);
+    } catch (e) {
+        alert(e)
+    }
+}
+
 const getAvatarUri = async () => {
     try {
         let uri = await AsyncStorage.getItem('@PCAvatar');
@@ -197,5 +213,7 @@ export {
     asyncAlert,
     pickImage,
     getAvatarUri,
-    storeAvatarUri
+    storeAvatarUri,
+    getThemeMode,
+    storeThemeMode
 }

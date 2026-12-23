@@ -1,8 +1,8 @@
-import { StyleSheet } from "react-native";
+import { StyleSheet, StatusBar } from "react-native";
 
-import { COLORS, FONT, SIZES } from "../constants";
+import { FONT, SIZES } from "../constants";
 
-const styles = StyleSheet.create({
+const makeStyles = (COLORS) => StyleSheet.create({
     modalView: {
         // marginHorizontal: '15%',
         // marginVertical: '50%',
@@ -11,7 +11,7 @@ const styles = StyleSheet.create({
         backgroundColor: COLORS.lightWhite,
         // padding: SIZES.xLarge,
         paddingLeft: SIZES.xLarge,
-        paddingTop: SIZES.xLarge,
+        paddingTop: SIZES.xLarge + StatusBar.currentHeight,
         // alignItems: "center",
         // justifyContent: 'space-between',
         // paddingVertical: 70,
@@ -38,6 +38,7 @@ const styles = StyleSheet.create({
     closeButton: {
         position: "absolute",
         right: 0,
+        top: StatusBar.currentHeight,
         margin: 10,
         width: 40,
         height: 40,
@@ -47,6 +48,26 @@ const styles = StyleSheet.create({
         alignItems: "center",
         zIndex: 10
     },
+    themeSwitch: {
+        position: "absolute",
+        left: SIZES.xLarge,
+        bottom: SIZES.xxLarge,
+        flexDirection: "row",
+        padding: 4,
+        gap: 4,
+        backgroundColor: COLORS.white,
+        borderRadius: SIZES.small,
+    },
+    themeButton: {
+        width: 44,
+        height: 36,
+        borderRadius: SIZES.small / 1.5,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    themeButtonActive: {
+        backgroundColor: COLORS.tertiary,
+    },
     closeButtonText: {
         fontFamily: FONT.bold,
         fontSize: SIZES.large,
@@ -54,4 +75,4 @@ const styles = StyleSheet.create({
     }
 });
 
-export default styles;
+export default makeStyles;

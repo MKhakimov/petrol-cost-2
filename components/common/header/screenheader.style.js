@@ -1,8 +1,8 @@
 import { StyleSheet } from "react-native";
 
-import { COLORS, SIZES } from "../../../constants";
+import { SIZES } from "../../../constants";
 
-const styles = StyleSheet.create({
+const makeStyles = (COLORS) => StyleSheet.create({
     btnContainer: {
         width: 40,
         height: 40,
@@ -18,4 +18,4 @@ const styles = StyleSheet.create({
     }),
 });
 
-export default styles;
+export default makeStyles;

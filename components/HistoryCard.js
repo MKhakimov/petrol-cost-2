@@ -1,13 +1,15 @@
 // import { useContext } from 'react';
 import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
 
-import styles from '../styles/historycard.style';
+import makeStyles from '../styles/historycard.style';
+import { useStyles } from '../context/ThemeContext';
 import RecordsContext from '../context/RecordsContext';
 import { storeRecords, getRecords, asyncAlert, splitFuelType } from '../utils';
 import { images } from '../constants';
 import { useRouter, Stack } from 'expo-router';
 
 const HistoryCard = ({ record }) => {
+    const styles = useStyles(makeStyles);
     const date = new Date(+record.date);
     // const [records, setRecords] = useContext(RecordsContext);
     const router = useRouter();

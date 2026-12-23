@@ -2,9 +2,11 @@ import React from 'react'
 import { TouchableOpacity, Image as RNImage } from 'react-native'
 import { Image } from 'expo-image'
 
-import styles from './screenheader.style'
+import makeStyles from './screenheader.style'
+import { useStyles } from '../../../context/ThemeContext'
 
 const ScreenHeaderBtn = ({ iconUrl, dimension, handlePress, tintColor }) => {
+    const styles = useStyles(makeStyles);
     return (
         <TouchableOpacity style={styles.btnContainer} onPress={handlePress}>
             {tintColor

@@ -1,5 +1,3 @@
-import { Appearance } from "react-native";
-
 const LIGHT_COLORS = {
     primary: "#312651",
     secondary: "#444262",
@@ -18,17 +16,14 @@ const LIGHT_COLORS = {
 
 const DARK_COLORS = {
     ...LIGHT_COLORS,
-    primary: "#EDEDED",
-    secondary: "#C7C7CC",
-    gray: "#8E8E93",
-    gray2: "#2C2C2E",
-    white: "#2C2C2E",
-    lightWhite: "#000000",
-    card: "#1C1C1E",
+    primary: "#F1F1F3",
+    secondary: "#C5C7CC",
+    gray: "#8D9099",
+    gray2: "#25282F",
+    white: "#25282F",
+    lightWhite: "#121419",
+    card: "#191C21",
 };
-
-const COLOR_SCHEME = Appearance.getColorScheme() === "dark" ? "dark" : "light";
-const COLORS = COLOR_SCHEME === "dark" ? DARK_COLORS : LIGHT_COLORS;
 
 const FONT = {
   regular: "DMRegular",
@@ -69,4 +64,4 @@ const SHADOWS = {
   },
 };
 
-export { COLORS, COLOR_SCHEME, FONT, SIZES, SHADOWS };
+export { LIGHT_COLORS, DARK_COLORS, FONT, SIZES, SHADOWS };

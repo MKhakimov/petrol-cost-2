@@ -1,12 +1,22 @@
 import { useState, useContext } from 'react';
 import { View, Modal, Text, TouchableOpacity, Alert } from 'react-native';
-import styles from '../styles/menu-drawer.styles';
+import makeStyles from '../styles/menu-drawer.styles';
+import { useStyles, useTheme } from '../context/ThemeContext';
 import RecordsContext from '../context/RecordsContext';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
 import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocument, storeAvatarUri, pickImage } from '../utils';
 
+const THEME_OPTIONS = [
+    { mode: 'system', icon: 'phone-portrait-outline' },
+    { mode: 'light', icon: 'sunny-outline' },
+    { mode: 'dark', icon: 'moon-outline' },
+];
+
 const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
+    const styles = useStyles(makeStyles);
+    const { mode, setThemeMode, COLORS, isDark } = useTheme();
     const router = useRouter();
 
     const [records, setRecords, updateRecords] = useContext(RecordsContext);
@@ -61,7 +71,7 @@ const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
     }
     
     return (
-        <Modal animationType="fade" transparent={true} visible={visiabele}>
+        <Modal key={isDark ? 'dark' : 'light'} animationType="fade" transparent={true} visible={visiabele} statusBarTranslucent>
             <View style={styles.modalView}>
                 <TouchableOpacity style={styles.closeButton} onPress={closeModal}>
                     <Text style={styles.closeButtonText}>x</Text>
@@ -99,6 +109,22 @@ const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
                 <TouchableOpacity onPress={ requestConfirmation }>
                     <Text style={styles.menuItemLabel}>Clear data</Text>
                 </TouchableOpacity>
+
+                <View style={styles.themeSwitch}>
+                    {THEME_OPTIONS.map((option) => (
+                        <TouchableOpacity
+                            key={option.mode}
+                            style={[styles.themeButton, mode === option.mode && styles.themeButtonActive]}
+                            onPress={() => setThemeMode(option.mode)}
+                        >
+                            <Ionicons
+                                name={option.icon}
+                                size={22}
+                                color={mode === option.mode ? COLORS.onAccent : COLORS.gray}
+                            />
+                        </TouchableOpacity>
+                    ))}
+                </View>
             </View>
         </Modal>
     )

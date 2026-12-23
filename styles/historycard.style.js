@@ -1,9 +1,9 @@
 import { StyleSheet } from "react-native";
 
-import { COLORS, SHADOWS, SIZES } from "../constants";
+import { SHADOWS, SIZES } from "../constants";
 
 
-const styles = StyleSheet.create({
+const makeStyles = (COLORS) => StyleSheet.create({
   container: {
     flex: 1,
     justifyContent: "space-between",
@@ -72,4 +72,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default styles;
+export default makeStyles;
