@@ -18,7 +18,7 @@ const MonthHistory = () => {
     const [ monthRecs, setMonthRecs ] = useState([]); 
     useEffect(() => {
         setMonthRecs(
-            records.reduce((acc, rec) => {
+            (records || []).reduce((acc, rec) => {
                 const date = new Date(rec.date);
                 const monthNum = date.getMonth();
                 const year = date.getFullYear();
@@ -34,12 +34,12 @@ const MonthHistory = () => {
                 acc[key].date = rec.date;
                 acc[key].liters += +rec.liters;
                 acc[key].cost += +rec.cost;
-                acc[key].literPrice = Math.round((+rec.cost)/(+rec.liters));
+                acc[key].literPrice = Math.round(acc[key].cost / acc[key].liters);
                 rec.consumption && acc[key].consumptions.push(rec.consumption);
                 return acc;
             }, {})
         )
-    }, []);
+    }, [records]);
 
     return (
         <ScrollView showsVerticalScrollIndicator={true}>
