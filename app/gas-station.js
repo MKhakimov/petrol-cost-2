@@ -5,33 +5,16 @@ import {
     Modal,
     TextInput,
     TouchableOpacity,
+    Alert,
 } from 'react-native';
 import { useRouter, Stack } from 'expo-router';
 
 import RecordsContext from '../context/RecordsContext';
-import { storeRecords } from '../utils';
+import { storeRecords, recalculateConsumption, validateOdometer, validateLiters, onlyDigits, onlyDecimal } from '../utils';
 import styles from '../styles/gas-station.style.';
-import { COLORS } from '../constants';
+import { COLORS, FUEL_TYPES } from '../constants';
 import { Picker } from '@react-native-picker/picker';
 import { GasLevelCheckbox } from '../components';
-
-const calculateConsumption = (kmNow, kmPrev, liters) => {
-    return Math.round(((100*liters)/(+kmNow-kmPrev) + Number.EPSILON) * 100) / 100;
-}
-
-const handlePrevRecords = (records) => {
-    const [liters, lastFullOdometer] = records.reduce((acc, {isFull, odometer, liters}) => {
-        if (acc[1] != 0)  return acc;
-        if (isFull) {
-            acc[1] = +odometer;
-            return acc;
-        };
-        acc[0] += +liters;
-        return acc;
-    }, [0, 0])
-
-    return {litersSinceLastFullFill: liters, lastFullFillOdometer: lastFullOdometer}
-}
 
 const Home = () => {
     const router = useRouter();
@@ -49,30 +32,19 @@ const Home = () => {
     const [isFull, setIsFull] = useState(true);
 
     const onSubmit = async () => {
-        if (liters !== '' && cost !== '' && odometer !== '' && ai !== '') {
-            if (records && records.length > 0) {
-                const {litersSinceLastFullFill, lastFullFillOdometer} = handlePrevRecords(records);
-                const consumption = isFull 
-                    ? calculateConsumption(+odometer, lastFullFillOdometer, litersSinceLastFullFill + +liters) 
-                    : 0;
-                setConsumption(consumption);
-                const newRecords = [{ 
-                    date: Date.now(), 
-                    liters,
-                    cost,
-                    ai,
-                    odometer,
-                    consumption,
-                    isFull }, ...records ];
-                await storeRecords(newRecords);
-                updateRecords();
-                isFull ? setModalVisible(!modalVisible) : router.push('/');
-            } else {
-                await storeRecords([{ date: Date.now(), liters, cost, ai, odometer, consumption: 0 }]);
-                updateRecords();
-                router.push('/');
-            }
+        if (liters === '' || cost === '' || odometer === '' || ai === '') return;
+        const date = Date.now();
+        const prevRecords = records || [];
+        const error = validateLiters(liters) || validateOdometer(prevRecords, date, odometer);
+        if (error) {
+            Alert.alert(error, '', [{text: 'OK'}]);
+            return;
         }
+        const newRecords = recalculateConsumption([{ date, liters, cost, ai, odometer, isFull }, ...prevRecords]);
+        await storeRecords(newRecords);
+        updateRecords();
+        setConsumption(newRecords[0].consumption);
+        isFull ? setModalVisible(!modalVisible) : router.push('/');
     }
     const onModalSubmit = () => {
         setModalVisible(!modalVisible);
@@ -117,7 +89,7 @@ const Home = () => {
                     <TextInput
                         style={[styles.input, {width: "35%", marginBottom: 0}]} 
                         onChangeText={(value) => {
-                            setLiters(value);
+                            setLiters(onlyDecimal(value));
                         }}
                         value={liters}
                         keyboardType="numeric"
@@ -132,12 +104,9 @@ const Home = () => {
                             // mode='dropdown'
                             // prompt='Choice gasoline'
                         >
-                            <Picker.Item label="Ai 80" value="80" />
-                            <Picker.Item label="Ai 91" value="91" />
-                            <Picker.Item label="Ai 92" value="92" />
-                            <Picker.Item label="Ai 95" value="95" />
-                            <Picker.Item label="Ai 98" value="98" />
-                            <Picker.Item label="Ai 100" value="100" />
+                            {FUEL_TYPES.map(({label, value}) => (
+                                <Picker.Item key={value} label={label} value={value} />
+                            ))}
                         </Picker>
                     </View>
                     <GasLevelCheckbox onChange={() => setIsFull(!isFull)} checked={isFull}/>
@@ -148,7 +117,7 @@ const Home = () => {
                 <TextInput
                     style={styles.input} 
                     onChangeText={(value) => {
-                        setCost(value);
+                        setCost(onlyDigits(value));
                     }}
                     value={cost}
                     keyboardType="numeric"

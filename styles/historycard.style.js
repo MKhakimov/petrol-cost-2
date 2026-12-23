@@ -35,6 +35,20 @@ const styles = StyleSheet.create({
     top: 32,
     right: 12
   },
+  logoImageWithSuffix: {
+    marginBottom: 12,
+  },
+  logoAiWithSuffix: {
+    top: 27,
+  },
+  logoAiSuffix: {
+    position: 'absolute',
+    fontSize: 8,
+    fontFamily: "DMRegular",
+    color: COLORS.primary,
+    top: 40,
+    right: 12
+  },
   textContainer: {
     flex: 1,
     marginHorizontal: SIZES.medium,

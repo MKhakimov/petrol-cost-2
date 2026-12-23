@@ -3,7 +3,7 @@ import { View, Text, TouchableOpacity, Image, Alert } from 'react-native';
 
 import styles from '../styles/historycard.style';
 import RecordsContext from '../context/RecordsContext';
-import { storeRecords, getRecords, asyncAlert } from '../utils';
+import { storeRecords, getRecords, asyncAlert, splitFuelType } from '../utils';
 import { images } from '../constants';
 import { useRouter, Stack } from 'expo-router';
 
@@ -11,6 +11,7 @@ const HistoryCard = ({ record }) => {
     const date = new Date(+record.date);
     // const [records, setRecords] = useContext(RecordsContext);
     const router = useRouter();
+    const { grade, suffix } = splitFuelType(record.ai);
     // const removeRecord = async (record) => {
     //     const res = await asyncAlert();
     //     if (!res) return;
@@ -30,9 +31,10 @@ const HistoryCard = ({ record }) => {
                 <Image 
                     source={record.isFull ? images.gasLevelFull : images.gasLevelHalf}
                     resizeMode="contain"
-                    style={styles.logoImage} 
+                    style={[styles.logoImage, !!suffix && styles.logoImageWithSuffix]} 
                 />
-                <Text style={styles.logoAi}>ai{record.ai}</Text>
+                <Text style={[styles.logoAi, !!suffix && styles.logoAiWithSuffix]}>ai{grade}</Text>
+                {!!suffix && <Text style={styles.logoAiSuffix}>{suffix}</Text>}
             </TouchableOpacity>
 
             <View style={styles.textContainer}>

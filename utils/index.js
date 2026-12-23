@@ -52,6 +52,55 @@ const calculateCost = (records) => {
     }, 0);
 }
 
+const roundTo2 = (value) => Math.round((value + Number.EPSILON) * 100) / 100;
+
+const recalculateConsumption = (records) => {
+    let baseOdometer = null;
+    let liters = 0;
+    return [...records]
+        .sort((a, b) => a.date - b.date)
+        .map((record) => {
+            liters += +record.liters;
+            if (!record.isFull) return { ...record, consumption: 0 };
+            const distance = +record.odometer - baseOdometer;
+            const consumption = baseOdometer !== null && distance > 0
+                ? roundTo2(100 * liters / distance)
+                : 0;
+            baseOdometer = +record.odometer;
+            liters = 0;
+            return { ...record, consumption };
+        })
+        .reverse();
+}
+
+const validateOdometer = (records, date, odometer) => {
+    const value = +odometer;
+    if (!Number.isFinite(value) || value <= 0) return 'Invalid odometer value';
+    const older = records
+        .filter((record) => record.date < date)
+        .sort((a, b) => b.date - a.date)[0];
+    const newer = records
+        .filter((record) => record.date > date)
+        .sort((a, b) => a.date - b.date)[0];
+    if (older && value <= +older.odometer) return `Odometer must be greater than ${older.odometer} km`;
+    if (newer && value >= +newer.odometer) return `Odometer must be less than ${newer.odometer} km`;
+    return null;
+}
+
+const onlyDigits = (value) => value.replace(/\D/g, '');
+
+const onlyDecimal = (value) => {
+    const [integer, ...fraction] = value.replace(/,/g, '.').replace(/[^\d.]/g, '').split('.');
+    return fraction.length ? `${integer}.${fraction.join('')}` : integer;
+}
+
+const validateLiters = (liters) => +liters > 0 ? null : 'Liters must be greater than 0';
+
+const splitFuelType = (value) => {
+    const [, grade, suffix] = String(value).match(/^(\d+)(.*)$/) || [null, value, ''];
+    return { grade, suffix };
+}
+
 const exportRecords = async (content) => {
     const permissions = await FileSystem.StorageAccessFramework.requestDirectoryPermissionsAsync();
     if (permissions.granted) {
@@ -142,6 +191,12 @@ const getAvatarUri = async () => {
 export { 
     getRecords,
     calculateCost,
+    recalculateConsumption,
+    validateOdometer,
+    splitFuelType,
+    onlyDigits,
+    onlyDecimal,
+    validateLiters,
     storeRecords,
     removeRecords,
     exportRecords,

@@ -11,10 +11,10 @@ import { useRouter, Stack } from 'expo-router';
 
 import RecordsContext from '../context/RecordsContext';
 import styles from '../styles/gas-station.style.';
-import { COLORS } from '../constants';
+import { COLORS, FUEL_TYPES } from '../constants';
 import { Picker } from '@react-native-picker/picker';
 import { GasLevelCheckbox } from '../components';
-import { storeRecords, getRecords, asyncAlert } from '../utils';
+import { storeRecords, getRecords, asyncAlert, recalculateConsumption, validateOdometer, validateLiters, onlyDigits, onlyDecimal } from '../utils';
 
 const EditRecord = () => {
     const router = useRouter();
@@ -27,32 +27,30 @@ const EditRecord = () => {
     const [record, setRecord] = useState();
 
     useEffect(() => {
-        const record = records.find(record => +record.date === +recordDate);
-        console.log(record);
+        const record = records?.find(record => +record.date === +recordDate);
         setRecord(record);
     }, []) 
 
     const onEditSubmit = async () => {
-        if (record.liters !== '' && record.cost !== '' && record.odometer !== '' && record.ai !== '') {
-            const newRecords = [...records];
-            const recordIndex = newRecords.findIndex(record => +record.date === +recordDate);
-            newRecords[recordIndex] = record;
-            await storeRecords(newRecords);
-            const freshRecords = await getRecords();
-            setRecords(freshRecords);
-            
-            
-            // await storeRecords(records);
-            // updateRecords();
-            router.push('/');
+        if (!record) return;
+        if (record.liters === '' || record.cost === '' || record.odometer === '' || record.ai === '') return;
+        const otherRecords = records.filter(item => +item.date !== +recordDate);
+        const error = validateLiters(record.liters) || validateOdometer(otherRecords, +recordDate, record.odometer);
+        if (error) {
+            Alert.alert(error, '', [{text: 'OK'}]);
+            return;
         }
+        const newRecords = recalculateConsumption([record, ...otherRecords]);
+        await storeRecords(newRecords);
+        const freshRecords = await getRecords();
+        setRecords(freshRecords);
+        router.push('/');
     }
 
     const deleteRecord = async () => {
         const res = await asyncAlert();
         if (!res) return;
-        const newRecords = [...records];
-        newRecords.splice(newRecords.findIndex(record => +record.date === +recordDate), 1);
+        const newRecords = recalculateConsumption(records.filter(record => +record.date !== +recordDate));
         (async function () {
             await storeRecords(newRecords);
             const freshRecords = await getRecords();
@@ -84,14 +82,12 @@ const EditRecord = () => {
                 <Text style={styles.inputLabel}>Liters</Text>
                 <View style={ styles.inputGroup }>
                     <TextInput
-                        editable={false}
                         style={[styles.input, {width: "35%", marginBottom: 0}]} 
                         onChangeText={(value) => {
-                            setRecord({...record, liters: value});
+                            setRecord({...record, liters: onlyDecimal(value)});
                         }}
                         value={record?.liters}
                         keyboardType="numeric"
-                        autoFocus={true}
                     />
 
                     <View style={styles.pickerWrapper}>
@@ -102,15 +98,12 @@ const EditRecord = () => {
                             // mode='dropdown'
                             // prompt='Choice gasoline'
                         >
-                            <Picker.Item label="Ai 80" value="80" />
-                            <Picker.Item label="Ai 91" value="91" />
-                            <Picker.Item label="Ai 92" value="92" />
-                            <Picker.Item label="Ai 95" value="95" />
-                            <Picker.Item label="Ai 98" value="98" />
-                            <Picker.Item label="Ai 100" value="100" />
+                            {FUEL_TYPES.map(({label, value}) => (
+                                <Picker.Item key={value} label={label} value={value} />
+                            ))}
                         </Picker>
                     </View>
-                    <GasLevelCheckbox onChange={() => {}} checked={record?.isFull}/>
+                    <GasLevelCheckbox onChange={() => setRecord({...record, isFull: !record?.isFull})} checked={record?.isFull}/>
                     
                 </View>
 
@@ -118,7 +111,7 @@ const EditRecord = () => {
                 <TextInput
                     style={styles.input} 
                     onChangeText={(value) => {
-                        setRecord({...record, cost: value});
+                        setRecord({...record, cost: onlyDigits(value)});
                     }}
                     value={record?.cost}
                     keyboardType="numeric"
@@ -127,7 +120,6 @@ const EditRecord = () => {
 
                 <Text style={styles.inputLabel}>Odometer</Text>
                 <TextInput
-                    editable={false}
                     style={styles.input} 
                     onChangeText={(value) => {
                         setRecord({...record, odometer: value});
