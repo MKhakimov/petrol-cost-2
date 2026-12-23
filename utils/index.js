@@ -66,19 +66,35 @@ const exportRecords = async (content) => {
     }
 }
 
+const isSAFUri = (uri) => uri.startsWith('content://com.android.externalstorage');
+
+const readPickedFile = async (uri) => {
+    if (isSAFUri(uri)) return FileSystem.readAsStringAsync(uri);
+    const tempUri = FileSystem.cacheDirectory + 'restore.txt';
+    try {
+        await FileSystem.copyAsync({ from: uri, to: tempUri });
+        return await FileSystem.readAsStringAsync(tempUri);
+    } finally {
+        await FileSystem.deleteAsync(tempUri, { idempotent: true });
+    }
+}
+
 const restoreFromFile = async (selectedImportFile) => {
     try {
-        const res = await FileSystem.readAsStringAsync(selectedImportFile);
-        alert('Done');
-        return JSON.parse(res);
+        const res = await readPickedFile(selectedImportFile);
+        const data = JSON.parse(res);
+        if (!Array.isArray(data)) throw new Error('Invalid backup file');
+        return data;
     } catch (error) {
         alert(error);
+        return null;
     }
 }
 
 const pickDocument = async (setState) => {
-    let result = await DocumentPicker.getDocumentAsync({copyToCacheDirectory: true });
-    setState(result.uri);
+    let result = await DocumentPicker.getDocumentAsync({copyToCacheDirectory: false });
+    if (result.type !== 'success') return;
+    setState({ uri: result.uri, name: result.name });
 };
 
 const asyncAlert = () => {

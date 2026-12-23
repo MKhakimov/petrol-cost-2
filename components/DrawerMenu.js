@@ -9,16 +9,27 @@ import { removeRecords, storeRecords, exportRecords, restoreFromFile, pickDocume
 const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
     const router = useRouter();
 
-    const [records, updateRecords] = useContext(RecordsContext);
-    const [selectedImportFile, setSelectedImportFile] = useState('');
-    
+    const [records, setRecords, updateRecords] = useContext(RecordsContext);
+    const [selectedImportFile, setSelectedImportFile] = useState(null);
+
     const restoreData = async () => {
-        removeRecords();
-        const restoredData = await restoreFromFile(selectedImportFile);
-        storeRecords(restoredData);
+        const restoredData = await restoreFromFile(selectedImportFile.uri);
+        setSelectedImportFile(null);
+        if (!restoredData) return;
+        await storeRecords(restoredData);
         updateRecords();
-        setSelectedImportFile('');
         closeModal();
+        Alert.alert(...getRestoreSummary(restoredData), [{text: 'OK'}]);
+    }
+
+    const getRestoreSummary = (data) => {
+        const count = data.length;
+        const title = `Restored ${count} ${count === 1 ? 'record' : 'records'}`;
+        if (!count) return [title, ''];
+        const dates = data.map(({date}) => date);
+        const first = new Date(Math.min(...dates)).toDateString();
+        const last = new Date(Math.max(...dates)).toDateString();
+        return [title, first === last ? first : `From ${first} to ${last}`];
     }
 
     const createBackup = async () => {
@@ -35,9 +46,9 @@ const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
         )
     }
 
-    const removeAllRecords = () => {
-        removeRecords(); 
-        updateRecords();
+    const removeAllRecords = async () => {
+        await removeRecords();
+        setRecords([]);
         closeModal();
         Alert.alert('All records removed', '', [{text: 'OK'}]);
     }
@@ -73,8 +84,10 @@ const DrawerMenu = ({visiabele, closeModal, updateAvatar}) => {
                     <TouchableOpacity onPress={restoreData}>
                         <Text 
                             style={[styles.menuItemLabel, {color: 'red'}]}
+                            numberOfLines={1}
+                            ellipsizeMode="middle"
                         >
-                            Confirm file: ...{selectedImportFile.substr(selectedImportFile.length - 20)}
+                            Confirm file: {selectedImportFile.name}
                         </Text>
                     </TouchableOpacity>
                 )}
