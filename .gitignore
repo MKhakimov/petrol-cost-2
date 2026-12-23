@@ -10,6 +10,9 @@ npm-debug.*
 *.orig.*
 web-build/
 
+# Personal data
+backupData.js
+
 # macOS
 .DS_Store
 
